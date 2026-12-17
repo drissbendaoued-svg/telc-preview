@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>telc · EMCIA Lingua</title>
+<style>
+:root{--bg:#f6faf8;--card:#fff;--ink:#12312b;--mut:#5d7b74;--line:#dce9e4;--acc:#0f8a6d;--acc2:#0b6f57;--ok:#12855b;--bad:#c0392b;--okbg:#e7f7ef;--badbg:#fdecea}
+body.dark{--bg:#0e1a17;--card:#14231f;--ink:#e7f2ee;--mut:#9bb5ad;--line:#22352f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:12px 14px 40px}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand{display:flex;align-items:baseline;gap:8px;flex:1}
+.logo{font-weight:800;letter-spacing:.5px;color:var(--acc)}
+.sub{font-size:13px;color:var(--mut)}
+.ic{width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font-size:17px;cursor:pointer}
+.ic:hover{border-color:var(--acc);color:var(--acc)}
+.ic.sm{width:34px;height:34px;font-size:15px}
+h1{font-size:22px;margin:6px 0 4px}
+.lead{color:var(--mut);margin:0 0 16px;font-size:14px}
+.levels{display:flex;gap:8px;margin-bottom:16px}
+.lvl{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-weight:700;cursor:pointer;color:var(--ink)}
+.lvl.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.gtitle{font-size:14px;color:var(--mut);margin:18px 0 8px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.card{text-align:start;padding:12px;border:1px solid var(--line);background:var(--card);border-radius:14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.card:hover{border-color:var(--acc)}
+.cn{font-size:12px;color:var(--acc);font-weight:700}
+.ct{font-weight:700;font-size:15px}
+.cm{font-size:12px;color:var(--mut)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ptitle{font-weight:800;font-size:18px}
+.pmeta{font-size:13px;color:var(--mut)}
+.instr{color:var(--mut);font-size:14px;margin:4px 0 14px}
+.passage,.stem,.opt,.mopt,.bank{unicode-bidi:isolate}
+.passage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0 14px;white-space:pre-wrap}
+.passage mark{background:#fff2a8;color:inherit;padding:0 2px;border-radius:3px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.item.ok{border-color:var(--ok);background:var(--okbg)}
+.item.bad{border-color:var(--bad);background:var(--badbg)}
+.stem{font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{padding:8px 12px;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;color:var(--ink);font-size:15px}
+.opt.sel{border-color:var(--acc);background:var(--acc);color:#fff}
+.row{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:14px;color:var(--mut)}
+.fb .g,.g{color:var(--ok);font-weight:700}
+.fb .r,.r{color:var(--bad);font-weight:700}
+.why{color:var(--mut)}
+.gap{display:inline-block;min-width:26px;text-align:center;border-bottom:2px solid var(--acc);font-weight:700;color:var(--acc);padding:0 3px}
+.gap.ok{border-color:var(--ok);color:var(--ok)}
+.gap.bad{border-color:var(--bad);color:var(--bad)}
+.gaprow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.gn{font-weight:800;color:var(--acc);min-width:20px}
+.bank{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px;margin:10px 0;font-size:15px}
+.bank .bl{color:var(--mut);font-weight:700;margin-inline-end:6px}
+.bank .word{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px;margin:2px}
+.matchopts{display:grid;gap:8px;margin:10px 0}
+.mopt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.audiobox{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.pfoot{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.resbar{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big{font-size:26px;font-weight:800}
+.pct{color:var(--mut)}
+.verdict{font-weight:700}
+.meter{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;background:var(--acc)}
+.saved{font-size:13px;color:var(--mut)}
+.hidden{display:none}
+
+</style>
+</head>
+<body>
+<div id="app" class="wrap">
+  <header class="bar">
+    <button class="ic" id="btn-back" aria-label="back" title="back">←</button>
+    <div class="brand"><span class="logo">telc</span><span class="sub" id="brand-sub">B1 · B2</span></div>
+    <div class="right">
+      <button class="ic" id="btn-lang" aria-label="language" title="language">🌐</button>
+      <button class="ic" id="btn-theme" aria-label="theme" title="theme">◐</button>
+    </div>
+  </header>
+
+  <section id="view-home" class="view">
+    <h1 id="h-home">telc</h1>
+    <p class="lead" id="p-home"></p>
+    <div class="levels" id="levels"></div>
+    <div class="parts" id="parts"></div>
+  </section>
+
+  <section id="view-part" class="view hidden">
+    <div class="phead">
+      <div class="ptitle" id="p-title"></div>
+      <div class="pmeta"><span id="p-count"></span> · <span id="p-score">0</span></div>
+    </div>
+    <p class="instr" id="p-instr"></p>
+    <div id="p-body"></div>
+    <div class="pfoot">
+      <button class="ic" id="btn-check-all" aria-label="check all" title="check all">✓</button>
+      <button class="ic" id="btn-reset" aria-label="reset" title="reset">↺</button>
+      <button class="ic" id="btn-result" aria-label="result" title="result">▤</button>
+    </div>
+  </section>
+
+  <section id="view-result" class="view hidden">
+    <h2 id="h-result"></h2>
+    <div id="result-body"></div>
+  </section>
+</div>
+<script>
+/* telc exam engine — standalone module (Lesen, Sprachbausteine, Hören).
+   Practice mode: audio plays once, learner controls replay. */
+var TelcApp = (function () {
+  var SB_URL = 'https://ehxbparizwybxgsbuexm.supabase.co';
+  var SB_KEY = 'sb_publishable_kTNrGH8qKSRz2_FMNC-zZA_NRsZm45Z';
+  var TRM = {
+    ar: {
+      home: 'telc · امتحانات المستوى', lead: 'تمارين على نمط امتحان telc: القراءة، البوابة اللغوية، والاستماع. التصحيح فوري بعد كل سؤال.',
+      lesen: 'القراءة', sb: 'البوابة اللغوية', hoeren: 'الاستماع',
+      part: 'الجزء', items: 'أسئلة', score: 'النتيجة', check: 'تحقق', checkAll: 'تحقق من الكل',
+      reset: 'إعادة', result: 'النتيجة', correct: 'صحيح', wrong: 'خطأ', answer: 'الجواب الصحيح',
+      why: 'التفسير', your: 'جوابك', pass: 'النجاح', of: 'من', play: 'استمع', replay: 'أعد الاستماع',
+      back: 'رجوع', next: 'التالي', done: 'انتهى', saved: 'محفوظ في حسابك', local: 'محفوظ على هذا الجهاز',
+      level: 'المستوى', instr: 'التعليمات', noAudio: 'لا يوجد تسجيل لهذا الجزء بعد.',
+      bank: 'الكلمات', used: 'مستعملة', percent: 'بالمئة', passMark: 'نسبة النجاح 60 بالمئة'
+    },
+    de: {
+      home: 'telc · Prüfungstraining', lead: 'Übungen im telc-Format: Lesen, Sprachbausteine und Hören. Sofortige Korrektur nach jeder Aufgabe.',
+      lesen: 'Lesen', sb: 'Sprachbausteine', hoeren: 'Hören',
+      part: 'Teil', items: 'Aufgaben', score: 'Ergebnis', check: 'Prüfen', checkAll: 'Alles prüfen',
+      reset: 'Zurücksetzen', result: 'Ergebnis', correct: 'Richtig', wrong: 'Falsch', answer: 'Richtige Lösung',
+      why: 'Erklärung', your: 'Deine Antwort', pass: 'Bestanden', of: 'von', play: 'Anhören', replay: 'Noch einmal',
+      back: 'Zurück', next: 'Weiter', done: 'Fertig', saved: 'Im Konto gespeichert', local: 'Auf diesem Gerät gespeichert',
+      level: 'Niveau', instr: 'Anleitung', noAudio: 'Für diesen Teil gibt es noch keine Aufnahme.',
+      bank: 'Wörter', used: 'verwendet', percent: 'Prozent', passMark: 'Bestehensgrenze 60 Prozent'
+    }
+  };
+  var S = { ui: 'ar', level: 'b1', partId: null, answers: {}, checked: {}, sb: null, session: null };
+  var $ = function (id) { return document.getElementById(id); };
+  var t = function (k) { return (TRM[S.ui] && TRM[S.ui][k]) || TRM.de[k] || k; };
+  var data = function () { return (window.TELC && window.TELC[S.level]) || null; };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function tx(o) { if (o == null) return ''; if (typeof o === 'string') return o; return o[S.ui] || o.de || o.ar || ''; }
+
+  function store() { try { return JSON.parse(localStorage.getItem('telcProgress') || '{}'); } catch (e) { return {}; } }
+  function saveLocal() { try { localStorage.setItem('telcProgress', JSON.stringify(S.progress || {})); } catch (e) {} }
+  function key(partId, itemId) { return S.level + ':' + partId + ':' + itemId; }
+
+  async function initSb() {
+    try {
+      if (!window.supabase || !window.supabase.createClient) return;
+      S.sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+      var r = await S.sb.auth.getSession();
+      S.session = r && r.data ? r.data.session : null;
+    } catch (e) { S.sb = null; }
+  }
+  async function pushProgress(partId, itemId, ok) {
+    if (!S.sb || !S.session) { saveLocal(); return; }
+    try {
+      await S.sb.from('telc_progress').upsert({
+        user_id: S.session.user.id, level: S.level, part: partId, item_id: String(itemId),
+        correct: !!ok, updated_at: new Date().toISOString()
+      }, { onConflict: 'user_id,level,part,item_id' });
+    } catch (e) { saveLocal(); }
+  }
+
+  function parts() { var d = data(); return d ? d.parts : []; }
+  function part(id) { return parts().filter(function (p) { return p.id === id; })[0]; }
+  function totalItems(p) { return (p.items || []).length; }
+  function scoreOf(p) {
+    var ok = 0;
+    (p.items || []).forEach(function (it) { var k = key(p.id, it.id); if (S.checked[k] && S.answers[k] === it.key) ok++; });
+    return ok;
+  }
+
+  function paint() {
+    document.documentElement.lang = S.ui;
+    document.documentElement.dir = S.ui === 'ar' ? 'rtl' : 'ltr';
+    $('h-home').textContent = t('home');
+    $('p-home').textContent = t('lead');
+    $('brand-sub').textContent = (S.level || '').toUpperCase();
+    var lv = $('levels'); lv.innerHTML = '';
+    ['b1', 'b2'].forEach(function (l) {
+      var b = document.createElement('button');
+      b.className = 'lvl' + (S.level === l ? ' on' : '');
+      b.textContent = l.toUpperCase();
+      b.onclick = function () { S.level = l; go('home'); };
+      lv.appendChild(b);
+    });
+    var box = $('parts'); box.innerHTML = '';
+    ['lesen', 'sb', 'hoeren'].forEach(function (g) {
+      var ps = parts().filter(function (p) { return p.group === g; });
+      if (!ps.length) return;
+      var h = document.createElement('h3'); h.className = 'gtitle'; h.textContent = t(g); box.appendChild(h);
+      var grid = document.createElement('div'); grid.className = 'grid';
+      ps.forEach(function (p) {
+        var c = document.createElement('button');
+        c.className = 'card';
+        c.innerHTML = '<span class="cn">' + t('part') + ' ' + p.num + '</span><span class="ct">' + esc(tx(p.title)) + '</span>' +
+          '<span class="cm">' + totalItems(p) + ' ' + t('items') + '</span>';
+        c.onclick = function () { openPart(p.id); };
+        grid.appendChild(c);
+      });
+      box.appendChild(grid);
+    });
+  }
+
+  function go(v) {
+    S.view = v;
+    ['home', 'part', 'result'].forEach(function (x) { $('view-' + x).classList.toggle('hidden', x !== v); });
+    if (v === 'home') { paint(); }
+  }
+
+  function openPart(id) {
+    S.partId = id; var p = part(id); if (!p) return;
+    document.documentElement.lang = S.ui; document.documentElement.dir = (S.ui === 'ar' ? 'rtl' : 'ltr');
+    $('p-title').textContent = t('part') + ' ' + p.num + ' · ' + tx(p.title);
+    $('p-count').textContent = totalItems(p) + ' ' + t('items'); $('p-count').setAttribute('dir','ltr'); $('p-score').setAttribute('dir','ltr');
+    $('p-instr').textContent = tx(p.instr);
+    renderBody(p);
+    updateScore(p);
+    go('part');
+  }
+
+  function updateScore(p) { $('p-score').textContent = scoreOf(p) + ' / ' + totalItems(p); }
+
+  function renderBody(p) {
+    var body = $('p-body'); body.innerHTML = '';
+    if (p.audio) body.appendChild(audioBlock(p));
+    if (p.type === 'gapmc' || p.type === 'gapbank') body.appendChild(gapText(p));
+    if (p.type === 'mc' && p.blocks) {
+      p.blocks.forEach(function (bl) {
+        var d = document.createElement('div'); d.className = 'block';
+        d.innerHTML = '<div class="passage" dir="ltr" id="psg-' + p.id + '-' + bl.id + '">' + esc(tx(bl.text)) + '</div>';
+        body.appendChild(d);
+        p.items.filter(function (i) { return i.blockId === bl.id; }).forEach(function (it) { body.appendChild(mcItem(p, it, bl)); });
+      });
+    }
+    if (p.type === 'match') {
+      var opts = document.createElement('div'); opts.className = 'matchopts';
+      opts.innerHTML = (p.options || []).map(function (o) { return '<div class="mopt" dir="ltr"><b>' + esc(o.id) + '</b> ' + esc(tx(o.text)) + '</div>'; }).join('');
+      body.appendChild(opts);
+      p.items.forEach(function (it) { body.appendChild(matchItem(p, it)); });
+    }
+    if (p.type === 'tf') { p.items.forEach(function (it) { body.appendChild(tfItem(p, it)); }); }
+    if (p.items && !p.type) { p.items.forEach(function (it) { body.appendChild(mcItem(p, it)); }); }
+  }
+
+  function audioBlock(p) {
+    var d = document.createElement('div'); d.className = 'audiobox';
+    d.innerHTML = '<audio id="aud" preload="none" src="' + esc(p.audio) + '"></audio>' +
+      '<button class="ic" id="btn-play" aria-label="play" title="' + t('play') + '">▶</button>' +
+      '<button class="ic" id="btn-replay" aria-label="replay" title="' + t('replay') + '">⟲</button>';
+    setTimeout(function () {
+      var a = $('aud'); if (!a) return;
+      $('btn-play').onclick = function () { a.currentTime = 0; a.play(); };
+      $('btn-replay').onclick = function () { a.currentTime = 0; a.play(); };
+    }, 0);
+    return d;
+  }
+
+  function gapText(p) {
+    var d = document.createElement('div'); d.className = 'block';
+    var html = esc(tx(p.text));
+    if (p.type === 'gapbank') {
+      html = html.replace(/\{\{(\d+)\}\}/g, function (_, n) { return '<span class="gap" id="gap-' + p.id + '-' + n + '">' + n + '</span>'; });
+      d.innerHTML = '<div class="passage" dir="ltr">' + html + '</div>';
+      var bank = document.createElement('div'); bank.className = 'bank';
+      bank.innerHTML = '<span class="bl">' + t('bank') + ':</span> ' + (p.bank || []).map(function (w) { return '<span class="word" dir="ltr">' + esc(w) + '</span>'; }).join(' ');
+      d.appendChild(bank);
+    } else {
+      html = html.replace(/\{\{(\d+)\}\}/g, function (_, n) { return '<span class="gap" id="gap-' + p.id + '-' + n + '">' + n + '</span>'; });
+      d.innerHTML = '<div class="passage" dir="ltr">' + html + '</div>';
+    }
+    setTimeout(function () {
+      (p.items || []).forEach(function (it) { paintGapItem(p, it, d); });
+    }, 0);
+    return d;
+  }
+
+  function paintGapItem(p, it, host) {
+    var g = $('gap-' + p.id + '-' + it.n); if (!g) return;
+    var k = key(p.id, it.id);
+    g.classList.toggle('ok', !!S.checked[k] && S.answers[k] === it.key);
+    g.classList.toggle('bad', !!S.checked[k] && S.answers[k] !== it.key);
+    var row = document.createElement('div'); row.className = 'gaprow';
+    row.innerHTML = '<span class="gn">' + it.n + '</span>' + (it.opts || []).map(function (o, idx) {
+      return '<button class="opt' + (S.answers[k] === idx ? ' sel' : '') + '" data-i="' + idx + '">' + esc(o) + '</button>';
+    }).join('') + '<button class="ic sm chk" aria-label="check">✓</button><span class="fb"></span>';
+    row.querySelectorAll('.opt').forEach(function (b) {
+      b.onclick = function () { S.answers[k] = +b.dataset.i; row.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); };
+    });
+    row.querySelector('.chk').onclick = function () { check(p, it, row); };
+    host.appendChild(row);
+  }
+
+  function mcItem(p, it, bl) {
+    var d = document.createElement('div'); d.className = 'item'; d.id = 'it-' + p.id + '-' + it.id;
+    var k = key(p.id, it.id);
+    d.innerHTML = '<div class="stem" dir="ltr">' + esc(tx(it.stem)) + '</div>' +
+      '<div class="opts" dir="ltr">' + (it.opts || []).map(function (o, i) { return '<button class="opt' + (S.answers[k] === i ? ' sel' : '') + '" dir="ltr" data-i="' + i + '">' + esc(tx(o)) + '</button>'; }).join('') + '</div>' +
+      '<div class="row"><button class="ic sm chk" aria-label="check">✓</button><span class="fb"></span></div>';
+    d.querySelectorAll('.opt').forEach(function (b) {
+      b.onclick = function () { S.answers[k] = +b.dataset.i; d.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); };
+    });
+    d.querySelector('.chk').onclick = function () { check(p, it, d, bl); };
+    if (S.checked[k]) { check(p, it, d, bl, true); }
+    return d;
+  }
+
+  function matchItem(p, it) {
+    var d = document.createElement('div'); d.className = 'item'; d.id = 'it-' + p.id + '-' + it.id;
+    var k = key(p.id, it.id);
+    d.innerHTML = '<div class="stem" dir="ltr">' + esc(tx(it.stem)) + '</div>' +
+      '<div class="opts" dir="ltr">' + (p.options || []).map(function (o) { return '<button class="opt' + (S.answers[k] === o.id ? ' sel' : '') + '" dir="ltr" data-i="' + o.id + '">' + esc(o.id) + '</button>'; }).join('') + '</div>' +
+      '<div class="row"><button class="ic sm chk" aria-label="check">✓</button><span class="fb"></span></div>';
+    d.querySelectorAll('.opt').forEach(function (b) {
+      b.onclick = function () { S.answers[k] = b.dataset.i; d.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); };
+    });
+    d.querySelector('.chk').onclick = function () { check(p, it, d); };
+    return d;
+  }
+
+  function tfItem(p, it) {
+    var d = document.createElement('div'); d.className = 'item'; d.id = 'it-' + p.id + '-' + it.id;
+    var k = key(p.id, it.id);
+    d.innerHTML = '<div class="stem" dir="ltr">' + esc(tx(it.stem)) + '</div>' +
+      '<div class="opts" dir="ltr"><button class="opt' + (S.answers[k] === true ? ' sel' : '') + '" data-i="1">' + t('correct') + '</button>' +
+      '<button class="opt' + (S.answers[k] === false ? ' sel' : '') + '" data-i="0">' + t('wrong') + '</button></div>' +
+      '<div class="row"><button class="ic sm chk" aria-label="check">✓</button><span class="fb"></span></div>';
+    d.querySelectorAll('.opt').forEach(function (b) {
+      b.onclick = function () { S.answers[k] = b.dataset.i === '1'; d.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); };
+    });
+    d.querySelector('.chk').onclick = function () { check(p, it, d); };
+    return d;
+  }
+
+  function check(p, it, host, bl, silent) {
+    var k = key(p.id, it.id);
+    if (S.answers[k] === undefined) { if (!silent) host.querySelector('.fb').textContent = '—'; return; }
+    var ok = S.answers[k] === it.key;
+    S.checked[k] = true;
+    (S.progress = S.progress || {})[k] = ok ? 1 : 0;
+    pushProgress(p.id, it.id, ok);
+    host.classList.toggle('ok', ok); host.classList.toggle('bad', !ok);
+    var fb = host.querySelector('.fb');
+    if (fb) {
+      fb.innerHTML = '<b class="' + (ok ? 'g' : 'r') + '">' + (ok ? t('correct') : t('wrong')) + '</b>' +
+        (ok ? '' : ' · ' + t('answer') + ': <b>' + esc(String(it.key)) + '</b>') +
+        (it.why ? ' · <span class="why">' + esc(tx(it.why)) + '</span>' : '');
+    }
+    if (it.kw && it.kw.length && bl) {
+      var psg = document.getElementById('psg-' + p.id + '-' + bl.id);
+      if (psg) {
+        var html = esc(tx(bl.text));
+        it.kw.forEach(function (w) { html = html.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'); });
+        psg.innerHTML = html;
+      }
+    }
+    updateScore(p);
+  }
+
+  function resultView() {
+    var p = part(S.partId); if (!p) return;
+    var n = totalItems(p), ok = scoreOf(p), pct = n ? Math.round(ok * 100 / n) : 0;
+    $('h-result').textContent = t('result') + ' · ' + tx(p.title);
+    $('result-body').innerHTML = '<div class="resbar"><span class="big" dir="ltr">' + ok + ' / ' + n + '</span><span class="pct">' + pct + ' ' + t('percent') + '</span>' +
+      '<span class="verdict ' + (pct >= 60 ? 'g' : 'r') + '">' + (pct >= 60 ? t('pass') : t('passMark')) + '</span></div>' +
+      '<div class="meter"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="saved">' + (S.session ? t('saved') : t('local')) + '</div>';
+    go('result');
+  }
+
+  function start() {
+    S.progress = store();
+    initSb().then(function () { paint(); go('home'); });
+    $('btn-lang').onclick = function () { S.ui = S.ui === 'ar' ? 'de' : 'ar'; if (S.partId) openPart(S.partId); else paint(); };
+    $('btn-theme').onclick = function () { document.body.classList.toggle('dark'); };
+    $('btn-back').onclick = function () { if (S.view === 'result' && S.partId) { openPart(S.partId); } else { S.partId = null; go('home'); } };
+    $('btn-result').onclick = resultView;
+    $('btn-reset').onclick = function () { var p = part(S.partId); if (!p) return; (p.items || []).forEach(function (it) { var k = key(p.id, it.id); delete S.answers[k]; delete S.checked[k]; }); openPart(S.partId); };
+    $('btn-check-all').onclick = function () {
+      var p = part(S.partId); if (!p) return;
+      (p.items || []).forEach(function (it) { var h = document.getElementById('it-' + p.id + '-' + it.id); if (h) check(p, it, h); });
+      openPart(S.partId);
+    };
+  }
+  return { start: start, state: S };
+})();
+
+</script>
+<script>
+window.TELC = window.TELC || {};
+window.TELC.b1 = {
+  level: 'B1',
+  parts: [
+    {
+      id: 'l1', group: 'lesen', num: 1, type: 'mc',
+      title: { de: 'Lesen Teil 1', ar: 'القراءة · الجزء 1' },
+      instr: {
+        de: 'Lesen Sie die Texte und die Aufgaben. Wählen Sie die richtige Lösung a, b oder c.',
+        ar: 'اقرأ النص والأسئلة، ثم اختر الجواب الصحيح.'
+      },
+      blocks: [
+        {
+          id: 'a',
+          text: { de: 'Betreff: Änderung im Abendkurs B1\n\nLiebe Kursteilnehmerin, lieber Kursteilnehmer,\n\nunser Abendkurs B1 findet ab dem 4. März nicht mehr im Raum 12 statt, sondern im Raum 205 im zweiten Stock. Der Kurs beginnt weiterhin um 18:30 Uhr und endet um 20:00 Uhr.\n\nDer Grund für den Umzug ist die Renovierung der alten Klassenzimmer. Die Arbeiten dauern nach Angaben der Hausverwaltung bis Ende Mai. In dieser Zeit können wir die Räume im Erdgeschoss nicht nutzen.\n\nBitte bringen Sie zum ersten Termin das Kursbuch und ein Heft mit. Wer am 4. März nicht kommen kann, schreibt bitte bis zum 1. März eine kurze E-Mail an das Sekretariat. Ein Ersatztermin wird nur bei rechtzeitiger Anmeldung angeboten.\n\nMit freundlichen Grüßen\nSprachschule Süd' }
+        },
+        {
+          id: 'b',
+          text: { de: 'Fahrradwerkstatt im Bürgerhaus\n\nSeit Januar gibt es im Bürgerhaus eine offene Fahrradwerkstatt. Jeden Samstag von 10 bis 13 Uhr können Sie dort Ihr Fahrrad selbst reparieren. Werkzeug und Ersatzteile sind vorhanden, Sie zahlen nur die Teile, die Sie wirklich verwenden.\n\nZwei erfahrene Mechaniker helfen Ihnen, wenn Sie nicht weiterkommen. Sie reparieren das Rad aber nicht für Sie, sondern zeigen Ihnen, wie es geht.\n\nEine Anmeldung ist nicht nötig. Manchmal warten jedoch viele Leute, besonders bei gutem Wetter. Wer zum ersten Mal kommt, sollte etwa eine Stunde Zeit mitbringen.\n\nDie Werkstatt ist im Winter geschlossen, weil der Raum dann für andere Kurse gebraucht wird.' }
+        }
+      ],
+      items: [
+        { id: 'l1-1', blockId: 'a', stem: { de: 'Wo findet der Kurs ab dem 4. März statt?' }, opts: [{ de: 'im Erdgeschoss' }, { de: 'im zweiten Stock' }, { de: 'in einem anderen Gebäude' }], key: 1, why: { de: 'Im Text steht: „im Raum 205 im zweiten Stock“.', ar: 'النص يقول: القاعة 205 في الطابق الثاني.' }, kw: ['Raum 205', 'zweiten Stock'] },
+        { id: 'l1-2', blockId: 'a', stem: { de: 'Warum wird der Kurs verlegt?' }, opts: [{ de: 'Weil die Schule größer wird.' }, { de: 'Weil die alten Räume renoviert werden.' }, { de: 'Weil zu viele Personen kommen.' }], key: 1, why: { de: 'Der Grund ist die Renovierung der alten Klassenzimmer.', ar: 'السبب هو ترميم القاعات القديمة.' }, kw: ['Renovierung der alten Klassenzimmer'] },
+        { id: 'l1-3', blockId: 'a', stem: { de: 'Was soll man zum ersten Termin mitbringen?' }, opts: [{ de: 'das Kursbuch und ein Heft' }, { de: 'nur ein Heft' }, { de: 'das Geld für den Kurs' }], key: 0, why: { de: '„Bitte bringen Sie zum ersten Termin das Kursbuch und ein Heft mit.“', ar: 'يُطلب إحضار كتاب الدورة ودفتر.' }, kw: ['Kursbuch und ein Heft'] },
+        { id: 'l1-4', blockId: 'a', stem: { de: 'Wer am 4. März nicht kommen kann, soll sich …' }, opts: [{ de: 'bis Ende Mai melden.' }, { de: 'bis zum 1. März per E-Mail melden.' }, { de: 'beim Hausmeister melden.' }], key: 1, why: { de: 'Die Frist ist der 1. März, die Meldung per E-Mail an das Sekretariat.', ar: 'الموعد هو 1 مارس، والإبلاغ يكون بالبريد الإلكتروني.' }, kw: ['1. März', 'E-Mail an das Sekretariat'] },
+        { id: 'l1-5', blockId: 'a', stem: { de: 'Wann ist der Kurs zu Ende?' }, opts: [{ de: 'um 18:30 Uhr' }, { de: 'um 20:00 Uhr' }, { de: 'um 20:30 Uhr' }], key: 1, why: { de: '„… beginnt weiterhin um 18:30 Uhr und endet um 20:00 Uhr.“', ar: 'الدورة تبدأ 18:30 وتنتهي 20:00.' }, kw: ['endet um 20:00 Uhr'] },
+        { id: 'l1-6', blockId: 'b', stem: { de: 'Wann ist die Fahrradwerkstatt geöffnet?' }, opts: [{ de: 'jeden Tag von 10 bis 13 Uhr' }, { de: 'jeden Samstag von 10 bis 13 Uhr' }, { de: 'nur im Winter' }], key: 1, why: { de: 'Geöffnet ist samstags von 10 bis 13 Uhr.', ar: 'الورشة مفتوحة كل سبت من 10 إلى 13.' }, kw: ['Jeden Samstag von 10 bis 13 Uhr'] },
+        { id: 'l1-7', blockId: 'b', stem: { de: 'Was bezahlt man in der Werkstatt?' }, opts: [{ de: 'nichts' }, { de: 'nur die Ersatzteile' }, { de: 'Werkzeug und Arbeitszeit' }], key: 1, why: { de: '„Sie zahlen nur die Teile, die Sie wirklich verwenden.“', ar: 'تدفع فقط ثمن القطع التي تستعملها.' }, kw: ['zahlen nur die Teile'] },
+        { id: 'l1-8', blockId: 'b', stem: { de: 'Was machen die Mechaniker?' }, opts: [{ de: 'Sie reparieren das Fahrrad für die Besucher.' }, { de: 'Sie zeigen, wie man selbst repariert.' }, { de: 'Sie verkaufen neue Fahrräder.' }], key: 1, why: { de: '„… zeigen Ihnen, wie es geht.“', ar: 'يرشدونك كيف تصلح الدراجة بنفسك.' }, kw: ['zeigen Ihnen, wie es geht'] },
+        { id: 'l1-9', blockId: 'b', stem: { de: 'Braucht man einen Termin?' }, opts: [{ de: 'Ja, man muss sich anmelden.' }, { de: 'Nein, eine Anmeldung ist nicht nötig.' }, { de: 'Nur bei gutem Wetter.' }], key: 1, why: { de: '„Eine Anmeldung ist nicht nötig.“', ar: 'لا حاجة إلى حجز موعد.' }, kw: ['Eine Anmeldung ist nicht nötig'] },
+        { id: 'l1-10', blockId: 'b', stem: { de: 'Was gilt im Winter?' }, opts: [{ de: 'Die Werkstatt ist geschlossen.' }, { de: 'Die Werkstatt ist länger geöffnet.' }, { de: 'Die Werkstatt ist im ersten Stock.' }], key: 0, why: { de: '„Die Werkstatt ist im Winter geschlossen …“', ar: 'الورشة مغلقة في الشتاء.' }, kw: ['im Winter geschlossen'] }
+      ]
+    },
+    {
+      id: 'l2', group: 'lesen', num: 2, type: 'match',
+      title: { de: 'Lesen Teil 2', ar: 'القراءة · الجزء 2' },
+      instr: {
+        de: 'Lesen Sie die beiden Anzeigen. Welche Anzeige (a oder b) passt zu welcher Situation?',
+        ar: 'اقرأ الإعلانين، ثم حدّد أي إعلان (a أو b) يناسب كل حالة.'
+      },
+      options: [
+        { id: 'a', text: { de: 'a · Sprachschule Süd: Intensivkurs B1 am Vormittag, 20 Stunden pro Woche, kleiner Kurs mit höchstens acht Personen. Start jeden ersten Montag im Monat. Preis: 340 Euro für vier Wochen.' } },
+        { id: 'b', text: { de: 'b · Volkshochschule: Abendkurs B1, zwei Abende pro Woche (18:30–20:00), 12 Wochen, 24 Teilnehmer. Preis: 180 Euro. Auch am Wochenende als Blockkurs möglich.' } }
+      ],
+      items: [
+        { id: 'l2-1', stem: { de: 'Ich arbeite tagsüber und kann nur abends lernen.' }, key: 'b', why: { de: 'Der Abendkurs findet abends statt.', ar: 'دورة مسائية.' } },
+        { id: 'l2-2', stem: { de: 'Ich möchte möglichst schnell viel lernen.' }, key: 'a', why: { de: 'Der Intensivkurs hat 20 Stunden pro Woche.', ar: 'دورة مكثفة بعشرين ساعة أسبوعياً.' } },
+        { id: 'l2-3', stem: { de: 'Ich lerne besser in einer sehr kleinen Gruppe.' }, key: 'a', why: { de: 'Höchstens acht Personen.', ar: 'ثمانية أشخاص كحد أقصى.' } },
+        { id: 'l2-4', stem: { de: 'Der Kurs soll nicht viel kosten.' }, key: 'b', why: { de: '180 Euro statt 340 Euro.', ar: '180 يورو بدل 340.' } },
+        { id: 'l2-5', stem: { de: 'Ich kann nur am Wochenende.' }, key: 'b', why: { de: 'Dort gibt es einen Blockkurs am Wochenende.', ar: 'توجد دورة في عطلة الأسبوع.' } },
+        { id: 'l2-6', stem: { de: 'Ich möchte morgens Unterricht haben.' }, key: 'a', why: { de: 'Der Intensivkurs ist am Vormittag.', ar: 'الدورة المكثفة صباحاً.' } },
+        { id: 'l2-7', stem: { de: 'Ich kann erst im nächsten Monat beginnen.' }, key: 'a', why: { de: 'Start jeden ersten Montag im Monat.', ar: 'البداية كل أول اثنين من الشهر.' } },
+        { id: 'l2-8', stem: { de: 'Ich möchte einen Kurs über zwölf Wochen.' }, key: 'b', why: { de: 'Der Abendkurs dauert 12 Wochen.', ar: 'الدورة المسائية تدوم 12 أسبوعاً.' } },
+        { id: 'l2-9', stem: { de: 'Ich lerne gern mit vielen anderen zusammen.' }, key: 'b', why: { de: '24 Teilnehmer.', ar: '24 مشاركاً.' } },
+        { id: 'l2-10', stem: { de: 'Ich brauche 20 Stunden Unterricht pro Woche.' }, key: 'a', why: { de: '20 Stunden pro Woche im Intensivkurs.', ar: '20 ساعة أسبوعياً.' } }
+      ]
+    },
+    {
+      id: 's1', group: 'sb', num: 1, type: 'gapmc',
+      title: { de: 'Sprachbausteine Teil 1', ar: 'البوابة اللغوية · الجزء 1' },
+      instr: {
+        de: 'Lesen Sie den Brief. Wählen Sie für jede Lücke das richtige Wort.',
+        ar: 'اقرأ الرسالة، ثم اختر الكلمة الصحيحة لكل فراغ.'
+      },
+      text: { de: 'Sehr geehrte Frau Berger,\n\nvielen Dank für Ihre Anfrage {{1}} unserem Deutschkurs. Gerne {{2}} ich Ihnen die wichtigsten Informationen.\n\nDer Kurs beginnt am 8. April und {{3}} zwölf Wochen. Der Unterricht findet {{4}} Dienstag und Donnerstag statt, jeweils von 18:00 bis 19:30 Uhr. {{5}} Sie berufstätig sind, findet der Unterricht am Abend statt.\n\nDer Kurs {{6}} 240 Euro. Sie können den Betrag {{7}} Rechnung überweisen. Eine Ermäßigung ist leider nicht {{8}}, weil der Kurs bereits sehr günstig ist.\n\nBitte {{9}} Sie das Anmeldeformular bis zum 1. April zurück. Wenn Sie Fragen haben, {{10}} Sie mich jederzeit anrufen.\n\nMit freundlichen Grüßen\nM. Keller' },
+      items: [
+        { id: 's1-1', n: 1, opts: ['zu', 'auf', 'über'], key: 0, why: { de: '„eine Anfrage zu etwas“ steht mit Dativ: zu unserem Deutschkurs.', ar: 'التعبير الصحيح Anfrage zu مع المجرور: zu unserem Deutschkurs.' } },
+        { id: 's1-2', n: 2, opts: ['gebe', 'gibt', 'geben'], key: 0, why: { de: 'Ich gebe – 1. Person Singular.', ar: 'الفاعل أنا، فالفعل gebe.' } },
+        { id: 's1-3', n: 3, opts: ['dauert', 'dauern', 'dauerte'], key: 0, why: { de: 'Der Kurs (3. Person Singular) dauert.', ar: 'الفاعل مفرد غائب، فالفعل dauert.' } },
+        { id: 's1-4', n: 4, opts: ['an', 'am', 'im'], key: 1, why: { de: 'am Dienstag – Wochentage mit an + dem.', ar: 'أيام الأسبوع تأخذ am.' } },
+        { id: 's1-5', n: 5, opts: ['Weil', 'Da', 'Damit'], key: 1, why: { de: '„Da“ nennt hier den Grund; im Nebensatz steht das Verb am Ende (Da Sie berufstätig sind).', ar: 'Da تذكر السبب، والفعل في نهاية الجملة الثانوية.' } },
+        { id: 's1-6', n: 6, opts: ['kostet', 'kosten', 'kostete'], key: 0, why: { de: 'Der Kurs ist Singular und die Aussage gilt jetzt, deshalb kostet.', ar: 'الفاعل مفرد والزمن حاضر، فالفعل kostet.' } },
+        { id: 's1-7', n: 7, opts: ['per', 'mit', 'von'], key: 0, why: { de: '„per Rechnung“ ist die feste Wendung.', ar: 'التعبير الثابت هو per Rechnung.' } },
+        { id: 's1-8', n: 8, opts: ['möglich', 'möglichst', 'ermöglichen'], key: 0, why: { de: '„nicht möglich“ – Adjektiv nach sein.', ar: 'الصفة möglich بعد sein.' } },
+        { id: 's1-9', n: 9, opts: ['schicken', 'schickt', 'schickten'], key: 0, why: { de: 'Bitte schicken Sie – Imperativ mit Sie + Infinitiv.', ar: 'صيغة الأمر مع Sie تأخذ المصدر schicken.' } },
+        { id: 's1-10', n: 10, opts: ['können', 'kann', 'könnte'], key: 0, why: { de: '… können Sie mich anrufen – Modalverb mit Sie.', ar: 'مع Sie نستعمل können.' } }
+      ]
+    }
+  ]
+};
+
+</script>
+<script>
+window.TELC = window.TELC || {};
+window.TELC.b2 = { level: 'B2', parts: [] };
+
+</script>
+<script>TelcApp.start();</script>
+</body>
+</html>
