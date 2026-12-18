@@ -348,7 +348,7 @@ var TelcApp = (function () {
     var fb = host.querySelector('.fb');
     if (fb) {
       fb.innerHTML = '<b class="' + (ok ? 'g' : 'r') + '">' + (ok ? t('correct') : t('wrong')) + '</b>' +
-        (ok ? '' : ' · ' + t('answer') + ': <b>' + esc(String(it.key)) + '</b>') +
+        (ok ? '' : ' · ' + t('answer') + ': <b>' + esc(typeof it.key === 'boolean' ? (it.key ? t('correct') : t('wrong')) : String(it.key)) + '</b>') +
         (it.why ? ' · <span class="why">' + esc(tx(it.why)) + '</span>' : '');
     }
     if (it.kw && it.kw.length && bl) {
