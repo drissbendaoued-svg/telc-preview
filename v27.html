@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>telc · EMCIA Lingua</title>
+<style>
+:root{--bg:#f6faf8;--card:#fff;--ink:#12312b;--mut:#5d7b74;--line:#dce9e4;--acc:#0f8a6d;--acc2:#0b6f57;--ok:#12855b;--bad:#c0392b;--okbg:#e7f7ef;--badbg:#fdecea}
+body.dark{--bg:#0e1a17;--card:#14231f;--ink:#e7f2ee;--mut:#9bb5ad;--line:#22352f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:12px 14px 40px}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand{display:flex;align-items:baseline;gap:8px;flex:1}
+.logo{font-weight:800;letter-spacing:.5px;color:var(--acc)}
+.sub{font-size:13px;color:var(--mut)}
+.ic{width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font-size:17px;cursor:pointer}
+.ic:hover{border-color:var(--acc);color:var(--acc)}
+.ic.sm{width:34px;height:34px;font-size:15px}
+h1{font-size:22px;margin:6px 0 4px}
+.lead{color:var(--mut);margin:0 0 16px;font-size:14px}
+.levels{display:flex;gap:8px;margin-bottom:16px}
+.lvl{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-weight:700;cursor:pointer;color:var(--ink)}
+.lvl.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.gtitle{font-size:14px;color:var(--mut);margin:18px 0 8px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.card{text-align:start;padding:12px;border:1px solid var(--line);background:var(--card);border-radius:14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.card:hover{border-color:var(--acc)}
+.cn{font-size:12px;color:var(--acc);font-weight:700}
+.ct{font-weight:700;font-size:15px}
+.cm{font-size:12px;color:var(--mut)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ptitle{font-weight:800;font-size:18px}
+.pmeta{font-size:13px;color:var(--mut)}
+.instr{color:var(--mut);font-size:14px;margin:4px 0 14px}
+.passage,.stem,.opt,.mopt,.bank{unicode-bidi:isolate}
+.passage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0 14px;white-space:pre-wrap}
+.passage mark{background:#fff2a8;color:inherit;padding:0 2px;border-radius:3px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.item.ok{border-color:var(--ok);background:var(--okbg)}
+.item.bad{border-color:var(--bad);background:var(--badbg)}
+.stem{font-weight:600;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{padding:8px 12px;border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;color:var(--ink);font-size:15px}
+.opt.sel{border-color:var(--acc);background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--acc)}
+.opt.sel.ok{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:none}
+.opt.sel.bad{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:none}
+.opt.answer{border-color:var(--ok);color:var(--ok);font-weight:700;box-shadow:inset 0 0 0 2px var(--ok)}
+.row{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:14px;color:var(--mut)}
+.fb .g,.g{color:var(--ok);font-weight:700}
+.fb .r,.r{color:var(--bad);font-weight:700}
+.why{color:var(--mut)}
+.gap{display:inline-block;min-width:26px;text-align:center;border-bottom:2px solid var(--acc);font-weight:700;color:var(--acc);padding:0 3px}
+.gap.ok{border-color:var(--ok);color:var(--ok)}
+.gap.bad{border-color:var(--bad);color:var(--bad)}
+.gaprow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.gn{font-weight:800;color:var(--acc);min-width:20px}
+.bank{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px;margin:10px 0;font-size:15px}
+.bank .bl{color:var(--mut);font-weight:700;margin-inline-end:6px}
+.bank .word{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px;margin:2px}
+.matchopts{display:grid;gap:8px;margin:10px 0}
+.mopt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.audiobox{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.pfoot{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.resbar{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big{font-size:26px;font-weight:800}
+.pct{color:var(--mut)}
+.verdict{font-weight:700}
+.meter{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;background:var(--acc)}
+.saved{font-size:13px;color:var(--mut)}
+.hidden{display:none}
+
+.gaprow select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;min-width:120px}
+.gaprow.bad select{border-color:var(--bad)}
+.gaprow.ok select{border-color:var(--ok)}
+.plays{font-size:12px;color:var(--mut)}
+
+.langwrap{position:relative}
+.langmenu{display:none;position:absolute;inset-inline-end:0;top:44px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.12);min-width:96px}
+.langmenu.open{display:grid;gap:4px}
+.langmenu .lng{border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;cursor:pointer;text-align:center}
+.langmenu .lng:hover{border-color:var(--line)}
+.langmenu .lng.on{background:var(--acc);color:#fff;font-weight:700}
+
+.right{display:flex;align-items:center;gap:8px}
+.sets{display:flex;align-items:center;gap:6px;margin:2px 0 8px}
+.sets.hidden{display:none}
+.setlbl{font-size:12.5px;color:var(--mut)}
+.setbtn{min-width:34px;height:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.setbtn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.info{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--mut);font-size:14.5px}
+
+</style>
+</head>
+<body>
+<div id="app" class="wrap">
+  <header class="bar">
+    <button class="ic" id="btn-back" aria-label="back" title="back">←</button>
+    <div class="brand"><span class="logo">telc</span><span class="sub" id="brand-sub">B1 · B2</span></div>
+    <div class="right">
+      <div class="langwrap">
+        <button class="ic" id="btn-lang" aria-label="language" title="language">DE</button>
+        <div class="langmenu" id="lang-menu"></div>
+      </div>
+      <button class="ic" id="btn-theme" aria-label="theme" title="theme">◐</button>
+    </div>
+  </header>
+
+  <section id="view-home" class="view">
+    <h1 id="h-home">telc</h1>
+    <p class="lead" id="p-home"></p>
+    <div class="levels" id="levels"></div>
+    <div class="parts" id="parts"></div>
+  </section>
+
+  <section id="view-part" class="view hidden">
+    <div class="phead">
+      <div class="ptitle" id="p-title"></div>
+      <div class="pmeta"><span id="p-count"></span> · <span id="p-score">0</span></div>
+      <div class="sets hidden" id="p-sets"></div>
+    </div>
+    <p class="instr" id="p-instr"></p>
+    <div id="p-body"></div>
+    <div class="pfoot">
+      <button class="ic" id="btn-check-all" aria-label="check all" title="check all">✓</button>
+      <button class="ic" id="btn-reset" aria-label="reset" title="reset">↺</button>
+      <button class="ic" id="btn-result" aria-label="result" title="result">▤</button>
+    </div>
+  </section>
+
+  <section id="view-result" class="view hidden">
+    <h2 id="h-result"></h2>
+    <div id="result-body"></div>
+  </section>
+</div>
+<script>
+/* telc exam engine — standalone module (Lesen, Sprachbausteine, Hören).
+   Practice mode: audio plays once, learner controls replay. */
+var TelcApp = (function () {
+  var SB_URL = 'https://ehxbparizwybxgsbuexm.supabase.co';
+  var SB_KEY = 'sb_publishable_kTNrGH8qKSRz2_FMNC-zZA_NRsZm45Z';
+  var TRM = {
+    ar: {
+      home: 'telc · امتحانات المستوى', lead: 'تمارين على نمط امتحان telc: القراءة، البوابة اللغوية، والاستماع. التصحيح فوري بعد كل سؤال.',
+      lesen: 'القراءة', sb: 'البوابة اللغوية', hoeren: 'الاستماع',
+      part: 'الجزء', items: 'أسئلة', score: 'النتيجة', check: 'تحقق', checkAll: 'تحقق من الكل',
+      reset: 'إعادة', result: 'النتيجة', correct: 'صحيح', wrong: 'خطأ', answer: 'الجواب الصحيح',
+      why: 'التفسير', your: 'جوابك', pass: 'النجاح', of: 'من', play: 'استمع', replay: 'أعد الاستماع',
+      back: 'رجوع', next: 'التالي', done: 'انتهى', saved: 'محفوظ في حسابك', local: 'محفوظ على هذا الجهاز',
+      level: 'المستوى', instr: 'التعليمات', noAudio: 'لا يوجد تسجيل لهذا الجزء بعد.',
+      bank: 'الكلمات', used: 'مستعملة', percent: 'بالمئة', passMark: 'نسبة النجاح 60 بالمئة',
+      paperPlays: 'في الامتحان', once: 'مرة واحدة', twice: 'مرتين', sim: 'محاكاة', practice: 'تدريب', mode: 'الوضع', playsDone: 'انتهى عدد مرات الاستماع المسموح', choose: 'اختر كلمة', tfTrue: 'صحيح', tfFalse: 'خطأ', set: 'المجموعة', soon: 'B2 قيد الإعداد. تُضاف التمارين قريباً.'
+    },
+    de: {
+      home: 'telc · Prüfungstraining', lead: 'Übungen im telc-Format: Lesen, Sprachbausteine und Hören. Sofortige Korrektur nach jeder Aufgabe.',
+      lesen: 'Lesen', sb: 'Sprachbausteine', hoeren: 'Hören',
+      part: 'Teil', items: 'Aufgaben', score: 'Ergebnis', check: 'Prüfen', checkAll: 'Alles prüfen',
+      reset: 'Zurücksetzen', result: 'Ergebnis', correct: 'Richtig', wrong: 'Falsch', answer: 'Richtige Lösung',
+      why: 'Erklärung', your: 'Deine Antwort', pass: 'Bestanden', of: 'von', play: 'Anhören', replay: 'Noch einmal',
+      back: 'Zurück', next: 'Weiter', done: 'Fertig', saved: 'Im Konto gespeichert', local: 'Auf diesem Gerät gespeichert',
+      level: 'Niveau', instr: 'Anleitung', noAudio: 'Für diesen Teil gibt es noch keine Aufnahme.',
+      bank: 'Wörter', used: 'verwendet', percent: 'Prozent', passMark: 'Bestehensgrenze 60 Prozent',
+      paperPlays: 'In der Prüfung', once: 'einmal', twice: 'zweimal', sim: 'Simulation', practice: 'Übung', mode: 'Modus', playsDone: 'Erlaubte Hörzahl erreicht', choose: 'Wort wählen',
+      tfTrue: 'richtig', tfFalse: 'falsch', set: 'Übungssatz', soon: 'B2 ist in Vorbereitung. Die Übungen kommen in Kürze.'
+    },
+    fr: {
+      home: 'telc · examens', lead: 'Exercices au format telc : compréhension écrite, structures de la langue et compréhension orale. Correction immédiate après chaque question.',
+      lesen: 'Compréhension écrite', sb: 'Structures de la langue', hoeren: 'Compréhension orale',
+      part: 'Partie', items: 'questions', score: 'Résultat', check: 'Vérifier', checkAll: 'Tout vérifier',
+      reset: 'Recommencer', result: 'Résultat', correct: 'Correct', wrong: 'Incorrect', answer: 'Bonne réponse',
+      why: 'Explication', your: 'Votre réponse', pass: 'Réussi', of: 'sur', play: 'Écouter', replay: 'Réécouter',
+      back: 'Retour', next: 'Suivant', done: 'Terminé', saved: 'Enregistré dans votre compte', local: 'Enregistré sur cet appareil',
+      level: 'Niveau', instr: 'Consigne', noAudio: 'Pas encore d’enregistrement pour cette partie.',
+      bank: 'Mots', used: 'utilisés', percent: 'pour cent', passMark: 'Seuil de réussite : 60 pour cent',
+      paperPlays: 'À l’examen', once: 'une fois', twice: 'deux fois', sim: 'Simulation', practice: 'Entraînement',
+      mode: 'Mode', playsDone: 'Nombre d’écoutes autorisées atteint', choose: 'Choisir un mot',
+      tfTrue: 'vrai', tfFalse: 'faux', set: 'Série', soon: 'B2 est en préparation. Les exercices arrivent bientôt.'
+    },
+    en: {
+      home: 'telc · exams', lead: 'Practice in telc format: reading, language elements and listening. Instant correction after every question.',
+      lesen: 'Reading', sb: 'Language elements', hoeren: 'Listening',
+      part: 'Part', items: 'questions', score: 'Score', check: 'Check', checkAll: 'Check all',
+      reset: 'Reset', result: 'Result', correct: 'Correct', wrong: 'Incorrect', answer: 'Correct answer',
+      why: 'Why', your: 'Your answer', pass: 'Passed', of: 'of', play: 'Play', replay: 'Play again',
+      back: 'Back', next: 'Next', done: 'Done', saved: 'Saved to your account', local: 'Saved on this device',
+      level: 'Level', instr: 'Instructions', noAudio: 'No recording for this part yet.',
+      bank: 'Words', used: 'used', percent: 'percent', passMark: 'Pass mark 60 percent',
+      paperPlays: 'In the exam', once: 'once', twice: 'twice', sim: 'Simulation', practice: 'Practice',
+      mode: 'Mode', playsDone: 'Allowed listens used up', choose: 'Choose a word',
+      tfTrue: 'true', tfFalse: 'false', set: 'Set', soon: 'B2 is in preparation. The exercises are coming shortly.'
+    }
+  };
+  var S = { ui: 'de', level: 'b1', partId: null, answers: {}, checked: {}, restored: {}, set: {}, sb: null, session: null };
+  var $ = function (id) { return document.getElementById(id); };
+  var t = function (k) { return (TRM[S.ui] && TRM[S.ui][k]) || TRM.de[k] || k; };
+  /* Interface languages. Adding one is one entry here plus its dictionary above. */
+  var UIS = [ { id: 'de', label: 'DE' }, { id: 'ar', label: 'AR' }, { id: 'fr', label: 'FR' }, { id: 'en', label: 'EN' } ];
+  function setUI(id) {
+    if (!TRM[id]) return;
+    S.ui = id;
+    try { localStorage.setItem('telcUI', id); } catch (e) {}
+    document.documentElement.lang = id;
+    document.documentElement.dir = id === 'ar' ? 'rtl' : 'ltr';
+    var btn = document.getElementById('btn-lang');
+    if (btn) btn.textContent = (UIS.filter(function (u) { return u.id === id; })[0] || UIS[0]).label;
+  }
+  var data = function () { return (window.TELC && window.TELC[S.level]) || null; };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function tx(o) { if (o == null) return ''; if (typeof o === 'string') return o; return o[S.ui] || o.de || o.ar || ''; }
+
+  function store() { try { return JSON.parse(localStorage.getItem('telcProgress') || '{}'); } catch (e) { return {}; } }
+  function saveLocal() { try { localStorage.setItem('telcProgress', JSON.stringify(S.progress || {})); } catch (e) {} }
+  function key(partId, itemId) { return S.level + ':' + partId + ':' + itemId; }
+
+  /* Embedded in Lingua: reuse the host app's client and session (same origin iframe),
+     so the learner's progress lands in the same account without a second sign-in. */
+  function hostEdu() {
+    try {
+      if (window.parent && window.parent !== window && window.parent.EDU) return window.parent.EDU;
+    } catch (e) {}
+    return null;
+  }
+  async function initSb() {
+    try {
+      var host = hostEdu();
+      if (host && host.sb) {
+        S.sb = host.sb;
+        S.session = host.session || null;
+        S.embedded = true;
+        return;
+      }
+      if (!window.supabase || !window.supabase.createClient) return;
+      S.sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+      var r = await S.sb.auth.getSession();
+      S.session = r && r.data ? r.data.session : null;
+    } catch (e) { S.sb = null; }
+  }
+  /* Progress store: the existing level_results table through the save_level_result RPC
+     (the same one the placement test uses), with a local queue so nothing is lost offline. */
+  function queueKey() { return 'telcQueue_' + ((S.session && S.session.user && S.session.user.id) || 'local'); }
+  function queue() { try { return JSON.parse(localStorage.getItem(queueKey()) || '[]'); } catch (e) { return []; } }
+  function setQueue(q) { try { localStorage.setItem(queueKey(), JSON.stringify(q)); } catch (e) {} }
+  async function rpcSave(row) {
+    var r = await S.sb.rpc('save_telc_result', {
+      p_level: S.level, p_part: row.part, p_item: row.item, p_ok: !!row.ok
+    });
+    return !r.error;
+  }
+  async function pushProgress(partId, itemId, ok) {
+    saveLocal();
+    var row = { part: partId, item: String(itemId), ok: !!ok, at: Date.now() };
+    if (!S.sb || !S.session) { var q0 = queue(); q0.push(row); setQueue(q0); return; }
+    try {
+      if (await rpcSave(row)) { var q = queue(), rest = [], sent = 0;
+        for (var i = 0; i < q.length; i++) { if (sent < 40 && await rpcSave(q[i])) { sent++; } else { rest.push(q[i]); } }
+        setQueue(rest);
+      } else { var q2 = queue(); q2.push(row); setQueue(q2); }
+    } catch (e) { var q3 = queue(); q3.push(row); setQueue(q3); }
+  }
+
+  /* Restore what the account already holds, so a learner on another device sees the same verdicts.
+     Only what the function stores: part, item and right/wrong. A restored wrong item shows that it was
+     wrong and which answer was right; it never claims which wrong option was picked. */
+  async function loadFromAccount() {
+    if (!S.sb || !S.session) return;
+    try {
+      var r = await S.sb.from('level_results').select('level,kind,detail').eq('kind', 'telc');
+      if (r.error || !r.data) return;
+      r.data.forEach(function (row) {
+        var d = row.detail || {};
+        if (!d.part || !d.item) return;
+        var lv = String(row.level || 'b1').toLowerCase();
+        var k = lv + ':' + d.part + ':' + d.item;
+        S.checked[k] = true;
+        S.progress[k] = d.ok ? 1 : 0;
+        S.restored[k] = !!d.ok;
+      });
+    } catch (e) {}
+  }
+  function paintRestored(p, it, host) {
+    var k = key(p.id, it.id);
+    if (S.restored[k] === undefined) return;
+    var ok = S.restored[k];
+    if (ok) S.answers[k] = it.key;
+    host.classList.toggle('ok', ok);
+    host.classList.toggle('bad', !ok);
+    paintOptions(host, it, ok ? it.key : undefined);
+    if (ok) {
+      var di = (typeof it.key === 'boolean') ? (it.key ? '1' : '0') : String(it.key);
+      var btn = host.querySelector('.opt[data-i="' + di + '"]');
+      if (btn) btn.classList.add('sel');
+    }
+    if (p.type === 'gapbank') {
+      var gsp = $('gap-' + p.id + '-' + it.n);
+      if (gsp && ok && typeof it.key === 'number') gsp.textContent = String.fromCharCode(97 + it.key);
+    }
+    var fb = host.querySelector('.fb');
+    if (fb) {
+      fb.innerHTML = '<b class="' + (ok ? 'g' : 'r') + '">' + (ok ? t('correct') : t('wrong')) + '</b>' +
+        (ok ? '' : ' · ' + t('answer') + ': <b>' + esc(answerLabel(p, it)) + '</b>') +
+        (it.why ? ' · <span class="why">' + esc(tx(it.why)) + '</span>' : '');
+    }
+  }
+
+  function parts() { var d = data(); return d ? d.parts : []; }
+  function part(id) { return parts().filter(function (p) { return p.id === id; })[0]; }
+  /* A part can hold more than one set of items (Satz 1, Satz 2 ...). Each set keeps its own item ids,
+     so answers, corrections and the account rows stay apart without extra bookkeeping. */
+  function setCount(p) { return 1 + ((p.alt && p.alt.length) ? 1 : 0); }
+  function activeSet(p) { return (S.set && S.set[p.id] === 1) ? 1 : 0; }
+  function activeItems(p) {
+    if (activeSet(p) === 1) return p.alt || [];
+    return p.items || [];
+  }
+  function activeAudio(p) {
+    if (activeSet(p) === 1 && p.audio2) return p.audio2;
+    return p.audio || null;
+  }
+  function activeBlocks(p) { return (activeSet(p) === 1 && p.altBlocks) ? p.altBlocks : (p.blocks || null); }
+  function activeOptions(p) { return (activeSet(p) === 1 && p.altOptions) ? p.altOptions : (p.options || []); }
+  function totalItems(p) { return activeItems(p).length; }
+  function scoreOf(p) {
+    var ok = 0;
+    activeItems(p).forEach(function (it) { var k = key(p.id, it.id); if (S.checked[k] && S.answers[k] === it.key) ok++; });
+    return ok;
+  }
+
+  function levelEmpty() {
+    var box = $('parts'); box.innerHTML = '';
+    var d = document.createElement('div');
+    d.className = 'info';
+    d.setAttribute('dir', S.ui === 'ar' ? 'rtl' : 'ltr');
+    d.textContent = t('soon');
+    box.appendChild(d);
+  }
+
+  function paint() {
+    document.documentElement.lang = S.ui;
+    document.documentElement.dir = S.ui === 'ar' ? 'rtl' : 'ltr';
+    $('btn-lang').textContent = (UIS.filter(function (u) { return u.id === S.ui; })[0] || UIS[0]).label;
+    $('h-home').textContent = t('home');
+    $('p-home').textContent = t('lead');
+    $('brand-sub').textContent = (S.level || '').toUpperCase();
+    var lv = $('levels'); lv.innerHTML = '';
+    ['b1', 'b2'].forEach(function (l) {
+      var b = document.createElement('button');
+      b.className = 'lvl' + (S.level === l ? ' on' : '');
+      b.textContent = l.toUpperCase();
+      b.onclick = function () { S.level = l; go('home'); };
+      lv.appendChild(b);
+    });
+    if (!parts().length) { levelEmpty(); return; }
+    var box = $('parts'); box.innerHTML = '';
+    ['lesen', 'sb', 'hoeren'].forEach(function (g) {
+      var ps = parts().filter(function (p) { return p.group === g; });
+      if (!ps.length) return;
+      var h = document.createElement('h3'); h.className = 'gtitle'; h.textContent = t(g); box.appendChild(h);
+      var grid = document.createElement('div'); grid.className = 'grid';
+      ps.forEach(function (p) {
+        var c = document.createElement('button');
+        c.className = 'card';
+        c.innerHTML = '<span class="cn">' + t('part') + ' ' + p.num + '</span><span class="ct">' + esc(tx(p.title)) + '</span>' +
+          '<span class="cm">' + (activeItems(p).length) + ' ' + t('items') + (setCount(p) > 1 ? ' · ' + setCount(p) + '×' : '') + '</span>';
+        c.onclick = function () { openPart(p.id); };
+        grid.appendChild(c);
+      });
+      box.appendChild(grid);
+    });
+  }
+
+  function go(v) {
+    S.view = v;
+    ['home', 'part', 'result'].forEach(function (x) { $('view-' + x).classList.toggle('hidden', x !== v); });
+    if (v === 'home') { paint(); }
+  }
+
+  function paintSetSwitch(p) {
+    var host = $('p-sets');
+    if (!host) return;
+    var n = setCount(p);
+    if (n < 2) { host.innerHTML = ''; host.classList.add('hidden'); return; }
+    host.classList.remove('hidden');
+    var cur = activeSet(p);
+    host.innerHTML = '<span class="setlbl">' + t('set') + '</span>' + [0, 1].map(function (i) {
+      return '<button class="setbtn' + (i === cur ? ' on' : '') + '" data-set="' + i + '">' + (i + 1) + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(host.querySelectorAll('.setbtn'), function (b) {
+      b.onclick = function () {
+        var want = +b.dataset.set;
+        if (want === activeSet(p)) return;
+        S.set[p.id] = want;
+        openPart(p.id);
+      };
+    });
+  }
+
+  function openPart(id) {
+    S.partId = id; var p = part(id); if (!p) return;
+    document.documentElement.lang = S.ui; document.documentElement.dir = (S.ui === 'ar' ? 'rtl' : 'ltr');
+    $('p-title').textContent = tx(p.title) + ' · ' + t('part') + ' ' + p.num;
+    $('p-count').textContent = totalItems(p) + ' ' + t('items'); $('p-count').setAttribute('dir','ltr'); $('p-score').setAttribute('dir','ltr');
+    $('p-instr').textContent = tx(p.instr);
+    renderBody(p);
+    activeItems(p).forEach(function (it) { var h = $('it-' + p.id + '-' + it.id); if (h) paintRestored(p, it, h); });
+    /* answers given on this device are shown again when the part is reopened, without writing them twice */
+    var blks = activeBlocks(p) || [];
+    activeItems(p).forEach(function (it) {
+      var k = key(p.id, it.id);
+      if (S.restored[k] !== undefined || S.answers[k] === undefined) return;
+      var h = $('it-' + p.id + '-' + it.id);
+      if (!h) return;
+      var bl = null;
+      for (var i = 0; i < blks.length; i++) { if (blks[i].id === it.blockId) { bl = blks[i]; break; } }
+      check(p, it, h, bl, false, true);
+    });
+    paintSetSwitch(p);
+    updateScore(p);
+    go('part');
+  }
+
+  function updateScore(p) { $('p-score').textContent = scoreOf(p) + ' / ' + totalItems(p); }
+
+  function renderBody(p) {
+    var body = $('p-body'); body.innerHTML = '';
+    if (activeAudio(p)) body.appendChild(audioBlock(p));
+    if (p.type === 'gapmc' || p.type === 'gapbank') body.appendChild(gapText(p));
+    var blks = activeBlocks(p);
+    if (p.type === 'mc' && blks) {
+      blks.forEach(function (bl) {
+        var d = document.createElement('div'); d.className = 'block';
+        d.innerHTML = '<div class="passage" dir="ltr" id="psg-' + p.id + '-' + bl.id + '">' + esc(tx(bl.text)) + '</div>';
+        body.appendChild(d);
+        activeItems(p).filter(function (i) { return i.blockId === bl.id; }).forEach(function (it) { body.appendChild(mcItem(p, it, bl)); });
+      });
+    }
+    if (p.type === 'mc' && !blks) { activeItems(p).forEach(function (it) { body.appendChild(mcItem(p, it)); }); }
+    if (p.type === 'match') {
+      var opts = document.createElement('div'); opts.className = 'matchopts';
+      opts.innerHTML = activeOptions(p).map(function (o) { return '<div class="mopt" dir="ltr"><b>' + esc(o.id) + '</b> ' + esc(tx(o.text)) + '</div>'; }).join('');
+      body.appendChild(opts);
+      activeItems(p).forEach(function (it) { body.appendChild(matchItem(p, it)); });
+    }
+    if (p.type === 'tf') { activeItems(p).forEach(function (it) { body.appendChild(tfItem(p, it)); }); }
+    if (p.items && !p.type) { activeItems(p).forEach(function (it) { body.appendChild(mcItem(p, it)); }); }
+  }
+
+  function audioBlock(p) {
+    var d = document.createElement('div'); d.className = 'audiobox';
+    d.innerHTML = '<audio id="aud" preload="none" src="' + esc(activeAudio(p)) + '"></audio>' +
+      '<button class="ic" id="btn-play" aria-label="play" title="' + t('play') + '">▶</button>' +
+      '<button class="ic" id="btn-replay" aria-label="replay" title="' + t('replay') + '">⟲</button>' +
+      '<span class="plays" id="aud-note"></span>' +
+      '<span class="modelbl" id="aud-modelbl"></span>' +
+      '<button class="ic sm" id="btn-mode" aria-label="mode"></button>';
+    setTimeout(function () {
+      var a = $('aud'); if (!a) return;
+      var limit = p.plays || 0, used = 0, sim = false, done = false;
+      var note = $('aud-note'), modeBtn = $('btn-mode'), modeLbl = $('aud-modelbl');
+      function refresh() {
+        modeBtn.textContent = sim ? t('sim') : t('practice');
+        modeBtn.title = (sim ? t('practice') : t('sim'));
+        if (modeLbl) modeLbl.textContent = t('mode') + ':';
+        if (!limit) { note.textContent = ''; $('btn-play').disabled = false; $('btn-replay').disabled = false; return; }
+        var allowed = (limit === 1) ? t('once') : t('twice');
+        if (sim) {
+          if (done) {
+            note.textContent = t('playsDone');
+            $('btn-play').disabled = true; $('btn-replay').disabled = true;
+          } else {
+            note.textContent = t('paperPlays') + ': ' + used + ' / ' + limit;
+            $('btn-play').disabled = false; $('btn-replay').disabled = false;
+          }
+        } else {
+          note.textContent = t('paperPlays') + ': ' + allowed;
+          $('btn-play').disabled = false; $('btn-replay').disabled = false;
+        }
+      }
+      function start() {
+        if (sim && limit && used >= limit) return;
+        if (sim) { used++; done = false; }
+        a.currentTime = 0; a.play(); refresh();
+      }
+      $('btn-play').onclick = start;
+      $('btn-replay').onclick = start;
+      modeBtn.onclick = function () {
+        sim = !sim; used = 0; done = false; a.pause(); a.currentTime = 0;
+        note.textContent = ''; refresh();
+        if (sim) start();
+      };
+      a.addEventListener('ended', function () {
+        if (sim && limit) {
+          if (used < limit) setTimeout(start, 1200);
+          else { done = true; refresh(); }
+        } else refresh();
+      });
+      refresh();
+    }, 0);
+    return d;
+  }
+
+  function gapText(p) {
+    var d = document.createElement('div'); d.className = 'block';
+    var bodyText = (activeSet(p) === 1 && p.text2) ? p.text2 : p.text;
+    var html = esc(tx(bodyText));
+    if (p.type === 'gapbank') {
+      html = html.replace(/\{\{(\d+)\}\}/g, function (_, n) { return '<span class="gap" id="gap-' + p.id + '-' + n + '">' + n + '</span>'; });
+      d.innerHTML = '<div class="passage" dir="ltr">' + html + '</div>';
+      var bank = document.createElement('div'); bank.className = 'bank';
+      var bankWords = (activeSet(p) === 1 && p.altBank) ? p.altBank : (p.bank || []);
+      bank.innerHTML = '<span class="bl">' + t('bank') + ':</span> ' + bankWords.map(function (w) { return '<span class="word" dir="ltr">' + esc(w) + '</span>'; }).join(' ');
+      d.appendChild(bank);
+    } else {
+      html = html.replace(/\{\{(\d+)\}\}/g, function (_, n) { return '<span class="gap" id="gap-' + p.id + '-' + n + '">' + n + '</span>'; });
+      d.innerHTML = '<div class="passage" dir="ltr">' + html + '</div>';
+    }
+    setTimeout(function () {
+      activeItems(p).forEach(function (it) { paintGapItem(p, it, d); });
+    }, 0);
+    return d;
+  }
+
+  function paintGapItem(p, it, host) {
+    var g = $('gap-' + p.id + '-' + it.n); if (!g) return;
+    var k = key(p.id, it.id);
+    g.classList.toggle('ok', !!S.checked[k] && S.answers[k] === it.key);
+    g.classList.toggle('bad', !!S.checked[k] && S.answers[k] !== it.key);
+    var row = document.createElement('div'); row.className = 'gaprow'; row.id = 'it-' + p.id + '-' + it.id;
+    if (p.type === 'gapbank' && p.bank) {
+      row.innerHTML = '<span class="gn">' + it.n + '</span><select class="wsel">' +
+        '<option value="">' + t('choose') + '</option>' +
+        p.bank.map(function (w, idx) {
+          return '<option value="' + idx + '"' + (S.answers[k] === idx ? ' selected' : '') + '>' + String.fromCharCode(97 + idx) + ') ' + esc(w) + '</option>';
+        }).join('') + '</select><button class="ic sm chk" aria-label="check">✓</button><span class="fb"></span>';
+      var sel = row.querySelector('select');
+      sel.onchange = function () { if (sel.value === '') { delete S.answers[k]; } else { S.answers[k] = +sel.value; } };
+      row.querySelector('.chk').onclick = function () { check(p, it, row); };
+      host.appendChild(row);
+      return;
+    }
+    row.innerHTML = '<span class="gn">' + it.n + '</span>' + (it.opts || []).map(function (o, idx) {
+      return '<button class="opt' + (S.answers[k] === idx ? ' sel' : '') + '" data-i="' + idx + '">' + esc(o) + '</button>';
+    }).join('') + '<button class="ic sm chk" aria-label="check">✓</button><span class="fb"></span>';
+    row.querySelectorAll('.opt').forEach(function (b) {
+      b.onclick = function () { S.answers[k] = +b.dataset.i; row.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); };
+    });
+    row.querySelector('.chk').onclick = function () { check(p, it, row); };
+    host.appendChild(row);
+  }
+
+  function mcItem(p, it, bl) {
+    var d = document.createElement('div'); d.className = 'item'; d.id = 'it-' + p.id + '-' + it.id;
+    var k = key(p.id, it.id);
+    d.innerHTML = '<div class="stem" dir="ltr">' + esc(tx(it.stem)) + '</div>' +
+      '<div class="opts" dir="ltr">' + (it.opts || []).map(function (o, i) { return '<button class="opt' + (S.answers[k] === i ? ' sel' : '') + '" dir="ltr" data-i="' + i + '">' + esc(tx(o)) + '</button>'; }).join('') + '</div>' +
+      '<div class="row"><button class="ic sm chk" aria-label="check">✓</button><span class="fb"></span></div>';
+    d.querySelectorAll('.opt').forEach(function (b) {
+      b.onclick = function () { S.answers[k] = +b.dataset.i; d.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); };
+    });
+    d.querySelector('.chk').onclick = function () { check(p, it, d, bl); };
+    if (S.checked[k]) { check(p, it, d, bl, true); }
+    return d;
+  }
+
+  function matchItem(p, it) {
+    var d = document.createElement('div'); d.className = 'item'; d.id = 'it-' + p.id + '-' + it.id;
+    var k = key(p.id, it.id);
+    d.innerHTML = (it.text ? '<div class="passage" dir="ltr">' + esc(tx(it.text)) + '</div>' : '') +
+      '<div class="stem" dir="ltr">' + esc(tx(it.stem)) + '</div>' +
+      '<div class="opts" dir="ltr">' + (p.options || []).map(function (o) { return '<button class="opt' + (S.answers[k] === o.id ? ' sel' : '') + '" dir="ltr" data-i="' + o.id + '">' + esc(o.id) + '</button>'; }).join('') + '</div>' +
+      '<div class="row"><button class="ic sm chk" aria-label="check">✓</button><span class="fb"></span></div>';
+    d.querySelectorAll('.opt').forEach(function (b) {
+      b.onclick = function () { S.answers[k] = b.dataset.i; d.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); };
+    });
+    d.querySelector('.chk').onclick = function () { check(p, it, d); };
+    return d;
+  }
+
+  function tfItem(p, it) {
+    var d = document.createElement('div'); d.className = 'item'; d.id = 'it-' + p.id + '-' + it.id;
+    var k = key(p.id, it.id);
+    d.innerHTML = '<div class="stem" dir="ltr">' + esc(tx(it.stem)) + '</div>' +
+      '<div class="opts" dir="ltr"><button class="opt' + (S.answers[k] === true ? ' sel' : '') + '" data-i="1">' + t('tfTrue') + '</button>' +
+      '<button class="opt' + (S.answers[k] === false ? ' sel' : '') + '" data-i="0">' + t('tfFalse') + '</button></div>' +
+      '<div class="row"><button class="ic sm chk" aria-label="check">✓</button><span class="fb"></span></div>';
+    d.querySelectorAll('.opt').forEach(function (b) {
+      b.onclick = function () { S.answers[k] = b.dataset.i === '1'; d.querySelectorAll('.opt').forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); };
+    });
+    d.querySelector('.chk').onclick = function () { check(p, it, d); };
+    return d;
+  }
+
+  function answerLabel(p, it) {
+    if (typeof it.key === 'boolean') return it.key ? t('tfTrue') : t('tfFalse');
+    if (p && p.type === 'gapbank' && p.bank && typeof it.key === 'number') return p.bank[it.key];
+    if (Array.isArray(it.opts) && typeof it.key === 'number') {
+      var o = it.opts[it.key];
+      return o === undefined ? String(it.key) : tx(o);
+    }
+    return String(it.key);
+  }
+  function optionIsCorrect(it, dataI) {
+    if (typeof it.key === 'boolean') return (dataI === '1') === it.key;
+    if (typeof it.key === 'number') return Number(dataI) === it.key;
+    return String(dataI) === String(it.key);
+  }
+  function paintOptions(host, it, chosen) {
+    if (!host) return;
+    host.querySelectorAll('.opt').forEach(function (b) {
+      var isChosen = (chosen !== undefined) && (b.dataset.i === String(chosen) || (typeof chosen === 'boolean' && b.dataset.i === (chosen ? '1' : '0')));
+      b.classList.remove('ok', 'bad', 'answer');
+      if (isChosen) b.classList.add(optionIsCorrect(it, b.dataset.i) ? 'ok' : 'bad');
+      else if (optionIsCorrect(it, b.dataset.i)) b.classList.add('answer');
+    });
+  }
+  function check(p, it, host, bl, silent, noSave) {
+    var k = key(p.id, it.id);
+    if (S.answers[k] === undefined) { if (!silent) host.querySelector('.fb').textContent = '—'; return; }
+    var ok = S.answers[k] === it.key;
+    S.checked[k] = true;
+    (S.progress = S.progress || {})[k] = ok ? 1 : 0;
+    if (!noSave) pushProgress(p.id, it.id, ok);
+    host.classList.toggle('ok', ok); host.classList.toggle('bad', !ok);
+    paintOptions(host, it, S.answers[k]);
+    if (p.type === 'gapbank' && typeof S.answers[k] === 'number') {
+      var gsp = $('gap-' + p.id + '-' + it.n);
+      if (gsp) { gsp.textContent = String.fromCharCode(97 + S.answers[k]); }
+    }
+    var fb = host.querySelector('.fb');
+    if (fb) {
+      fb.innerHTML = '<b class="' + (ok ? 'g' : 'r') + '">' + (ok ? t('correct') : t('wrong')) + '</b>' +
+        (ok ? '' : ' · ' + t('answer') + ': <b>' + esc(answerLabel(p, it)) + '</b>') +
+        (it.why ? ' · <span class="why">' + esc(tx(it.why)) + '</span>' : '');
+    }
+    if (it.kw && it.kw.length && bl) {
+      var psg = document.getElementById('psg-' + p.id + '-' + bl.id);
+      if (psg) {
+        var html = esc(tx(bl.text));
+        it.kw.forEach(function (w) { html = html.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'); });
+        psg.innerHTML = html;
+      }
+    }
+    updateScore(p);
+  }
+
+  function resultView() {
+    var p = part(S.partId); if (!p) return;
+    var n = totalItems(p), ok = scoreOf(p), pct = n ? Math.round(ok * 100 / n) : 0;
+    $('h-result').textContent = t('result') + ' · ' + tx(p.title) + ' ' + p.num;
+    $('result-body').innerHTML = '<div class="resbar"><span class="big" dir="ltr">' + ok + ' / ' + n + '</span><span class="pct">' + pct + ' ' + t('percent') + '</span>' +
+      '<span class="verdict ' + (pct >= 60 ? 'g' : 'r') + '">' + (pct >= 60 ? t('pass') : t('passMark')) + '</span></div>' +
+      '<div class="meter"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="saved">' + (S.session ? t('saved') : t('local')) + '</div>';
+    go('result');
+  }
+
+  function start() {
+    try {
+      var q = (location.search.match(/[?&]level=(b1|b2)/) || [])[1];
+      if (q) S.level = q;
+    } catch (e) {}
+    S.progress = store();
+    initSb().then(loadFromAccount).then(function () { paint(); go('home'); });
+    var langMenu = $('lang-menu');
+    function buildLangMenu() {
+      langMenu.innerHTML = UIS.map(function (u) {
+        return '<button class="lng' + (u.id === S.ui ? ' on' : '') + '" data-ui="' + u.id + '">' + u.label + '</button>';
+      }).join('');
+      Array.prototype.forEach.call(langMenu.querySelectorAll('button'), function (b) {
+        b.onclick = function (ev) {
+          ev.stopPropagation();
+          setUI(b.dataset.ui);
+          langMenu.classList.remove('open');
+          if (S.partId) openPart(S.partId); else paint();
+        };
+      });
+    }
+    $('btn-lang').onclick = function (ev) {
+      ev.stopPropagation();
+      buildLangMenu();
+      langMenu.classList.toggle('open');
+    };
+    document.addEventListener('click', function () { langMenu.classList.remove('open'); });
+    var saved = null; try { saved = localStorage.getItem('telcUI'); } catch (e) {}
+    setUI(saved && TRM[saved] ? saved : 'de');
+    $('btn-theme').onclick = function () { document.body.classList.toggle('dark'); };
+    $('btn-back').onclick = function () { if (S.view === 'result' && S.partId) { openPart(S.partId); } else { S.partId = null; go('home'); } };
+    $('btn-result').onclick = resultView;
+    $('btn-reset').onclick = function () { var p = part(S.partId); if (!p) return; activeItems(p).forEach(function (it) { var k = key(p.id, it.id); delete S.answers[k]; delete S.checked[k]; }); openPart(S.partId); };
+    $('btn-check-all').onclick = function () {
+      var p = part(S.partId); if (!p) return;
+      activeItems(p).forEach(function (it) { var h = document.getElementById('it-' + p.id + '-' + it.id); if (h) check(p, it, h); });
+      openPart(S.partId);
+    };
+  }
+  return { start: start, state: S };
+})();
+
+</script>
+<script>
+window.TELC = window.TELC || {};
+window.TELC.b1 = {
+  level: 'B1',
+  parts: [
+    { id: 'l1', group: 'lesen', num: 1, type: 'match',
+      title: { de: 'Lesen', ar: 'القراءة', fr: 'Compréhension écrite', en: 'Reading' },
+      instr: {
+        de: 'Lesen Sie die fünf kurzen Texte. Zu jedem Text passt genau eine Überschrift (a bis j). Fünf Überschriften bleiben übrig.',
+        ar: 'اقرأ النصوص الخمسة القصيرة، ولكل نص عنوان واحد فقط من العناوين من a إلى j. تبقى خمسة عناوين زائدة.',
+        fr: 'Lisez les cinq textes courts. À chaque texte correspond un seul titre (a à j). Cinq titres restent inutilisés.',
+        en: 'Read the five short texts. Each text matches exactly one headline (a to j). Five headlines are left over.'
+      },
+      options: [
+        { id: 'a', text: { de: 'Bibliothek öffnet am Wochenende länger' } },
+        { id: 'b', text: { de: 'Einkauf kommt mit dem Fahrrad nach Hause' } },
+        { id: 'c', text: { de: 'Verein sucht Trainerin oder Trainer für Kinder' } },
+        { id: 'd', text: { de: 'Bus fährt drei Wochen eine andere Strecke' } },
+        { id: 'e', text: { de: 'Altes Haus wird zum Café' } },
+        { id: 'f', text: { de: 'Bibliothek kauft mehr Bücher' } },
+        { id: 'g', text: { de: 'Supermarkt in der Innenstadt schließt' } },
+        { id: 'h', text: { de: 'Sportverein baut eine neue Halle' } },
+        { id: 'i', text: { de: 'Brücke wird früher fertig als geplant' } },
+        { id: 'j', text: { de: 'Café sucht neue Mitarbeiter' } }
+      ],
+      items: [
+        { id: 'l1-1', stem: { de: 'Text 1' }, text: { de: 'Die Stadtbibliothek ändert ab Oktober ihre Öffnungszeiten. Montag bis Freitag bleibt sie bis 19 Uhr geöffnet, samstags künftig bis 18 Uhr statt bis 13 Uhr. Sonntags ist sie weiterhin geschlossen. Bücher können auch außerhalb der Öffnungszeiten über den Automaten am Eingang zurückgegeben werden.' }, key: 'a', why: { de: 'Der Text nennt die neue Samstagszeit: „samstags künftig bis 18 Uhr statt bis 13 Uhr“.', fr: 'Le texte donne le nouvel horaire du samedi : « samstags künftig bis 18 Uhr statt bis 13 Uhr ».', en: 'The text gives the new Saturday hours: „samstags künftig bis 18 Uhr statt bis 13 Uhr“.', ar: 'النص يذكر تمديد سبت إلى السادسة بدل الواحدة.' } },
+        { id: 'l1-2', stem: { de: 'Text 2' }, text: { de: 'Wer im Zentrum wohnt und keine Zeit zum Einkaufen hat, kann jetzt online bestellen: Ein Supermarkt in der Innenstadt bringt die Einkäufe mit dem Lastenrad nach Hause. Bestellungen bis 15 Uhr kommen am selben Tag an, geliefert wird im Umkreis von fünf Kilometern. Pro Lieferung kostet der Service drei Euro.' }, key: 'b', why: { de: '„Ein Supermarkt in der Innenstadt bringt die Einkäufe mit dem Lastenrad nach Hause.“', fr: 'Le texte dit : « „Ein Supermarkt in der Innenstadt bringt die Einkäufe mit dem Lastenrad nach Hause.“ »', en: 'The text says: „Ein Supermarkt in der Innenstadt bringt die Einkäufe mit dem Lastenrad nach Hause.“', ar: 'متجر في الوسط يوصّل المشتريات بالدراجة إلى البيت.' } },
+        { id: 'l1-3', stem: { de: 'Text 3' }, text: { de: 'Der TSV Nord sucht für seine Kindergruppe eine neue Betreuerin oder einen neuen Betreuer. Die Gruppe mit Kindern zwischen acht und zwölf Jahren trifft sich einmal pro Woche in der Turnhalle am Park. Voraussetzung ist eine Übungsleiter-Lizenz. Für jeden Termin gibt es eine Aufwandsentschädigung von 25 Euro.' }, key: 'c', why: { de: '„Der TSV Nord sucht für seine Kindergruppe eine neue Betreuerin oder einen neuen Betreuer.“', fr: 'Le texte dit : « „Der TSV Nord sucht für seine Kindergruppe eine neue Betreuerin oder einen neuen Betreuer.“ »', en: 'The text says: „Der TSV Nord sucht für seine Kindergruppe eine neue Betreuerin oder einen neuen Betreuer.“', ar: 'الجمعية تبحث عن مشرف لمجموعة الأطفال.' } },
+        { id: 'l1-4', stem: { de: 'Text 4' }, text: { de: 'Wegen Bauarbeiten ist die Brückenstraße ab Montag für drei Wochen gesperrt. Die Buslinie 4 kann die Straße nicht befahren und fährt in dieser Zeit über die Ringstraße. Die Haltestelle Markt wird nicht bedient; Fahrgäste können die Haltestelle Rathaus nutzen, die etwa 300 Meter entfernt liegt.' }, key: 'd', why: { de: '„Die Buslinie 4 kann die Straße nicht befahren und fährt in dieser Zeit über die Ringstraße.“', fr: 'Le texte dit : « „Die Buslinie 4 kann die Straße nicht befahren und fährt in dieser Zeit über die Ringstraße.“ »', en: 'The text says: „Die Buslinie 4 kann die Straße nicht befahren und fährt in dieser Zeit über die Ringstraße.“', ar: 'خط الحافلة 4 يغيّر مساره بسبب الأشغال.' } },
+        { id: 'l1-5', stem: { de: 'Text 5' }, text: { de: 'Ein Ehepaar aus Kiel hat ein über hundert Jahre altes Haus gekauft und im Erdgeschoss ein Café eingerichtet. Die alten Fenster und Türen sind erhalten geblieben. Eröffnet wird nächsten Monat, Kuchen und Brot kommen aus der eigenen Backstube im ersten Stock.' }, key: 'e', why: { de: '„… hat ein über hundert Jahre altes Haus gekauft und im Erdgeschoss ein Café eingerichtet.“', fr: 'Le texte dit : « „… hat ein über hundert Jahre altes Haus gekauft und im Erdgeschoss ein Café eingerichtet.“ »', en: 'The text says: „… hat ein über hundert Jahre altes Haus gekauft und im Erdgeschoss ein Café eingerichtet.“', ar: 'زوجان حوّلا بيتاً قديماً إلى مقهى.' } }
+      ],
+      altOptions: [
+        { id: 'a', text: { de: 'Schwimmverein sucht Hilfe für Kinder' } },
+        { id: 'b', text: { de: 'Fahrräder am Bahnhof ausleihen' } },
+        { id: 'c', text: { de: 'Kinofilm für Kinder am Sonntag' } },
+        { id: 'd', text: { de: 'Wochenmarkt zieht um' } },
+        { id: 'e', text: { de: 'Aus einer Bäckerei wird ein Hotel' } },
+        { id: 'f', text: { de: 'Schwimmverein sucht neue Halle' } },
+        { id: 'g', text: { de: 'Bahnhof schließt am Montag' } },
+        { id: 'h', text: { de: 'Kino zeigt Filme nur für Erwachsene' } },
+        { id: 'i', text: { de: 'Straße bleibt länger gesperrt' } },
+        { id: 'j', text: { de: 'Hotel sucht neue Mitarbeiter' } }
+      ],
+      alt: [
+        { id: 'l1b-1', stem: { de: 'Text 1' }, text: { de: 'Der Schwimmverein sucht für seine Anfängergruppe eine Hilfskraft. Die Gruppe trainiert dienstags von 17 bis 18 Uhr im Hallenbad. Wer mithelfen möchte, muss mindestens sechzehn Jahre alt sein und einen Erste-Hilfe-Kurs haben. Die Arbeit ist freiwillig, die Fahrtkosten werden erstattet.' }, key: 'a', why: { de: '„Der Schwimmverein sucht für seine Anfängergruppe eine Hilfskraft.“', ar: 'نادي السباحة يبحث عن مساعد لمجموعة المبتدئين.', fr: '„Der Schwimmverein sucht für seine Anfängergruppe eine Hilfskraft.“', en: '„Der Schwimmverein sucht für seine Anfängergruppe eine Hilfskraft.“' } },
+        { id: 'l1b-2', stem: { de: 'Text 2' }, text: { de: 'Ab Montag können Fahrgäste am Hauptbahnhof Fahrräder ausleihen. Die ersten dreißig Minuten kosten nichts, danach einen Euro pro halbe Stunde. Bezahlt wird mit der App oder mit der Karte am Automaten. Die Räder müssen bis 22 Uhr zurückgebracht werden.' }, key: 'b', why: { de: '„Ab Montag können Fahrgäste am Hauptbahnhof Fahrräder ausleihen.“', ar: 'من الاثنين يمكن للمسافرين استعارة دراجات في المحطة المركزية.', fr: '„Ab Montag können Fahrgäste am Hauptbahnhof Fahrräder ausleihen.“', en: '„Ab Montag können Fahrgäste am Hauptbahnhof Fahrräder ausleihen.“' } },
+        { id: 'l1b-3', stem: { de: 'Text 3' }, text: { de: 'Das Kino am Markt zeigt am Sonntag um 11 Uhr einen Film für Kinder ab sechs Jahren. Der Eintritt kostet drei Euro, ein Getränk ist dabei. Eltern können während des Films im Café warten; dort gibt es Kaffee und Kuchen.' }, key: 'c', why: { de: '„Das Kino am Markt zeigt am Sonntag um 11 Uhr einen Film für Kinder ab sechs Jahren.“', ar: 'سينما السوق تعرض فيلمًا للأطفال يوم الأحد.', fr: '„Das Kino am Markt zeigt am Sonntag um 11 Uhr einen Film für Kinder ab sechs Jahren.“', en: '„Das Kino am Markt zeigt am Sonntag um 11 Uhr einen Film für Kinder ab sechs Jahren.“' } },
+        { id: 'l1b-4', stem: { de: 'Text 4' }, text: { de: 'Wegen einer Wasserleitung ist die Straße Am Kirchplatz bis Freitag gesperrt. Anwohner können ihre Autos in der Tiefgarage der Stadtwerke kostenlos abstellen. Der Wochenmarkt findet in dieser Woche auf dem Parkplatz hinter dem Rathaus statt.' }, key: 'd', why: { de: '„Der Wochenmarkt findet in dieser Woche auf dem Parkplatz hinter dem Rathaus statt.“', ar: 'سوق الأسبوع يُنقل هذا الأسبوع إلى موقف السيارات خلف البلدية.', fr: '„Der Wochenmarkt findet in dieser Woche auf dem Parkplatz hinter dem Rathaus statt.“', en: '„Der Wochenmarkt findet in dieser Woche auf dem Parkplatz hinter dem Rathaus statt.“' } },
+        { id: 'l1b-5', stem: { de: 'Text 5' }, text: { de: 'Eine junge Familie hat aus einer alten Bäckerei ein kleines Hotel gemacht. Die sechs Zimmer sind einfach, aber alle mit Bad. Frühstück gibt es in der ehemaligen Backstube, und die Gäste bekommen Fahrräder kostenlos. Das Hotel öffnet im Mai.' }, key: 'e', why: { de: '„Eine junge Familie hat aus einer alten Bäckerei ein kleines Hotel gemacht.“', ar: 'أسرة شابة حوّلت مخبزاً قديماً إلى فندق صغير.', fr: '„Eine junge Familie hat aus einer alten Bäckerei ein kleines Hotel gemacht.“', en: '„Eine junge Familie hat aus einer alten Bäckerei ein kleines Hotel gemacht.“' } }
+      ],
+
+    },
+    { id: 'l2', group: 'lesen', num: 2, type: 'mc',
+      title: { de: 'Lesen', ar: 'القراءة', fr: 'Compréhension écrite', en: 'Reading' },
+      instr: {
+        de: 'Lesen Sie den Artikel. Wählen Sie bei jeder Aufgabe die richtige Lösung (a, b oder c).',
+        ar: 'اقرأ المقال، ثم اختر الجواب الصحيح (a أو b أو c) لكل سؤال.',
+        fr: 'Lisez l’article. Pour chaque question, choisissez la bonne réponse (a, b ou c).',
+        en: 'Read the article. For each question, choose the correct answer (a, b or c).'
+      },
+      blocks: [
+        { id: 'art', text: { de: 'Ein Dorf bringt seine Kinder mit dem Rad zur Schule\n\nIn Greven, einer Kleinstadt mit 18.000 Einwohnern, fahren seit einem Jahr jeden Morgen Gruppen von Kindern gemeinsam mit dem Fahrrad zur Schule. Die Idee stammt von einer Elterninitiative: Statt dass jede Familie ihr Kind mit dem Auto bringt, treffen sich die Kinder an vier Sammelplätzen. Von dort fahren sie in Begleitung eines Erwachsenen die letzten zwei Kilometer zur Schule.\n\nDie Stadt hat dafür zwei Straßen so verändert, dass Autos langsamer fahren müssen. An den Sammelplätzen stehen jetzt Fahrradständer. „Am Anfang hatten wir Angst, dass die Kinder zu spät kommen“, sagt Schulleiterin Meike Brandt. „Aber die Gruppen sind sehr zuverlässig, und die Kinder sind wacher, wenn sie ankommen.“\n\nVor einem Jahr brachten noch etwa 60 Prozent der Eltern ihre Kinder mit dem Auto. Heute sind es weniger als 20 Prozent. Vor der Schule gibt es morgens kaum noch Stau.\n\nNicht alle sind zufrieden. Einige Eltern, die weiter außerhalb wohnen, sagen, der nächste Sammelplatz sei zu weit weg, besonders im Winter. Die Stadt will deshalb im Herbst einen fünften Sammelplatz am Ortsrand einrichten. Außerdem sucht die Initiative Erwachsene, die eine Gruppe begleiten; bisher machen das vor allem Großeltern und zwei Lehrer.' } }
+      ],
+      items: [
+        { id: 'l2-1', blockId: 'art', stem: { de: 'Die Kinder fahren morgens in Gruppen zur Schule, weil …' }, opts: [{ de: 'die Eltern morgens keine Zeit haben.' }, { de: 'eine Elterninitiative das vorgeschlagen hat.' }, { de: 'die Schule die Busse abgeschafft hat.' }], key: 1, why: { de: '„Die Idee stammt von einer Elterninitiative.“', fr: 'Le texte dit : « „Die Idee stammt von einer Elterninitiative.“ »', en: 'The text says: „Die Idee stammt von einer Elterninitiative.“', ar: 'الفكرة جاءت من مبادرة أولياء الأمور.' } },
+        { id: 'l2-2', blockId: 'art', stem: { de: 'Die Stadt hat zwei Straßen verändert, damit …' }, opts: [{ de: 'Autos langsamer fahren müssen.' }, { de: 'die Kinder mehr Platz zum Spielen haben.' }, { de: 'mehr Parkplätze entstehen.' }], key: 0, why: { de: '„Die Stadt hat dafür zwei Straßen so verändert, dass Autos langsamer fahren müssen.“', fr: 'Le texte dit : « „Die Stadt hat dafür zwei Straßen so verändert, dass Autos langsamer fahren müssen.“ »', en: 'The text says: „Die Stadt hat dafür zwei Straßen so verändert, dass Autos langsamer fahren müssen.“', ar: 'البلدية عدّلت شارعين ليجبر السائقون على التخفيف.' } },
+        { id: 'l2-3', blockId: 'art', stem: { de: 'Die Schulleiterin sagt, dass die Kinder …' }, opts: [{ de: 'oft zu spät kommen.' }, { de: 'nach der Fahrt wacher sind.' }, { de: 'lieber mit dem Bus fahren.' }], key: 1, why: { de: '„… die Kinder sind wacher, wenn sie ankommen.“', fr: 'Le texte dit : « „… die Kinder sind wacher, wenn sie ankommen.“ »', en: 'The text says: „… die Kinder sind wacher, wenn sie ankommen.“', ar: 'المديرة تقول إن الأطفال يصلون أكثر نشاطاً.' } },
+        { id: 'l2-4', blockId: 'art', stem: { de: 'Vor der Schule gibt es morgens kaum noch Stau, weil …' }, opts: [{ de: 'die Schule später beginnt.' }, { de: 'nur noch wenige Eltern mit dem Auto kommen.' }, { de: 'eine neue Straße gebaut wurde.' }], key: 1, why: { de: '„Heute sind es weniger als 20 Prozent. Vor der Schule gibt es morgens kaum noch Stau.“', fr: 'Le texte dit : « „Heute sind es weniger als 20 Prozent. Vor der Schule gibt es morgens kaum noch Stau.“ »', en: 'The text says: „Heute sind es weniger als 20 Prozent. Vor der Schule gibt es morgens kaum noch Stau.“', ar: 'نسبة قليلة فقط تأتي بالسيارة، فاختفى الازدحام.' } },
+        { id: 'l2-5', blockId: 'art', stem: { de: 'Für Familien, die weiter außerhalb wohnen, ist das Problem, dass …' }, opts: [{ de: 'der nächste Sammelplatz zu weit entfernt ist.' }, { de: 'die Kinder kein Fahrrad haben.' }, { de: 'die Gruppen zu groß sind.' }], key: 0, why: { de: '„… der nächste Sammelplatz sei zu weit weg, besonders im Winter.“', fr: 'Le texte dit : « „… der nächste Sammelplatz sei zu weit weg, besonders im Winter.“ »', en: 'The text says: „… der nächste Sammelplatz sei zu weit weg, besonders im Winter.“', ar: 'نقطة التجمّع الأقرب بعيدة عليهم، خاصة في الشتاء.' } }
+      ],
+      altBlocks: [
+        { id: 'art2', text: { de: 'Werkzeug statt Bücher\n\nIn der Stadtbibliothek von Rheinfeld kann man seit Januar nicht nur Bücher ausleihen, sondern auch Werkzeug. Bohrmaschinen, Leitern, Rasenmäher und sogar eine Nähmaschine stehen in einem Regal neben dem Eingang. Die Idee ist einfach: Viele brauchen eine Bohrmaschine zwei Mal im Jahr und kaufen sie trotzdem.\n\nAlle Geräte sind Spenden von Bewohnern. Wer etwas doppelt hat, bringt es vorbei; die Bibliothek prüft, ob es funktioniert, und klebt ein Etikett mit einer Nummer darauf. Man zeigt seinen Ausweis und unterschreibt einen kurzen Vertrag. Ausgeliehen wird für drei Tage, danach kostet jeder weitere Tag einen Euro.\n\nAm Anfang kamen vor allem Männer über fünfzig, sagt Leiterin Anja Reuter. „Heute kommen auch Familien und Studenten. Inzwischen muss man einen Termin reservieren, sonst ist alles weg.“ Besonders gefragt sind Leiter und die Nähmaschine.\n\nDie Bibliothek will das Angebot im Herbst erweitern: Geplant sind Werkzeuge für den Garten und ein Kurs, in dem man lernt, ein Fahrrad selbst zu reparieren. „Ich wünsche mir, dass die Leute ihre kaputten Geräte zu uns bringen, statt sie wegzuwerfen“, sagt Reuter. „Das spart Geld und Müll.“' } }
+      ],
+      alt: [
+        { id: 'l2b-1', blockId: 'art2', stem: { de: 'Die Bibliothek verleiht Werkzeuge, weil …' }, opts: [{ de: 'viele Leute nur selten Werkzeug brauchen.' }, { de: 'die Stadt kein Werkzeuggeschäft mehr hat.' }, { de: 'die Bibliothek Geld verdienen will.' }], key: 0, why: { de: '„Viele brauchen eine Bohrmaschine zwei Mal im Jahr und kaufen sie trotzdem.“', ar: 'كثيرون يحتاجون المثقاب مرتين في السنة فقط.', fr: '„Viele brauchen eine Bohrmaschine zwei Mal im Jahr und kaufen sie trotzdem.“', en: '„Viele brauchen eine Bohrmaschine zwei Mal im Jahr und kaufen sie trotzdem.“' } },
+        { id: 'l2b-2', blockId: 'art2', stem: { de: 'Die Geräte stammen …' }, opts: [{ de: 'aus dem Besitz der Bibliothek.' }, { de: 'von Spenden der Bewohner.' }, { de: 'von einer Baumarktkette.' }], key: 1, why: { de: '„Alle Geräte sind Spenden von Bewohnern.“', ar: 'كل الأدوات تبرّع بها السكان.', fr: '„Alle Geräte sind Spenden von Bewohnern.“', en: '„Alle Geräte sind Spenden von Bewohnern.“' } },
+        { id: 'l2b-3', blockId: 'art2', stem: { de: 'Man darf ein Gerät ausleihen, wenn man …' }, opts: [{ de: 'einen Ausweis vorzeigt und unterschreibt.' }, { de: 'Mitglied im Förderverein ist.' }, { de: 'eine Kaution von fünfzig Euro zahlt.' }], key: 0, why: { de: '„Man zeigt seinen Ausweis und unterschreibt einen kurzen Vertrag.“', ar: 'يُظهر البطاقة ويوقّع عقداً قصيراً.', fr: '„Man zeigt seinen Ausweis und unterschreibt einen kurzen Vertrag.“', en: '„Man zeigt seinen Ausweis und unterschreibt einen kurzen Vertrag.“' } },
+        { id: 'l2b-4', blockId: 'art2', stem: { de: 'Die Nachfrage ist so groß, dass …' }, opts: [{ de: 'die Bibliothek samstags geschlossen bleibt.' }, { de: 'man inzwischen einen Termin braucht.' }, { de: 'nur noch kleine Geräte verliehen werden.' }], key: 1, why: { de: '„Inzwischen muss man einen Termin reservieren, sonst ist alles weg.“', ar: 'صار لزاماً حجز موعد وإلا نفدت الأدوات.', fr: '„Inzwischen muss man einen Termin reservieren, sonst ist alles weg.“', en: '„Inzwischen muss man einen Termin reservieren, sonst ist alles weg.“' } },
+        { id: 'l2b-5', blockId: 'art2', stem: { de: 'Die Leiterin wünscht sich, dass …' }, opts: [{ de: 'mehr Leute kaputte Geräte reparieren lassen.' }, { de: 'die Bibliothek größer wird.' }, { de: 'die Stadt mehr Werkzeug kauft.' }], key: 0, why: { de: '„Ich wünsche mir, dass die Leute ihre kaputten Geräte zu uns bringen, statt sie wegzuwerfen.“', ar: 'تتمنى أن يحضر الناس أدواتهم المعطوبة بدل رميها.', fr: '„Ich wünsche mir, dass die Leute ihre kaputten Geräte zu uns bringen, statt sie wegzuwerfen.“', en: '„Ich wünsche mir, dass die Leute ihre kaputten Geräte zu uns bringen, statt sie wegzuwerfen.“' } }
+      ],
+
+    },
+    { id: 'l3', group: 'lesen', num: 3, type: 'match',
+      title: { de: 'Lesen', ar: 'القراءة', fr: 'Compréhension écrite', en: 'Reading' },
+      instr: {
+        de: 'Zehn Personen suchen etwas. Welche Anzeige (a bis l) passt? Jede Anzeige passt höchstens einmal. Wenn keine Anzeige passt, wählen Sie x.',
+        ar: 'عشرة أشخاص يبحثون عن شيء ما. أي إعلان (من a إلى l) يناسب كل حالة؟ كل إعلان يُستخدم مرة واحدة على الأكثر. وإن لم يناسب أي إعلان، اختر x.',
+        fr: 'Dix personnes cherchent quelque chose. Quelle annonce (a à l) convient ? Chaque annonce ne convient qu’une seule fois. Si aucune annonce ne convient, choisissez x.',
+        en: 'Ten people are looking for something. Which advert (a to l) fits? Each advert fits at most once. If no advert fits, choose x.'
+      },
+      options: [
+        { id: 'a', text: { de: 'Sprachschule Süd: Abendkurs Deutsch B1, Dienstag und Donnerstag 18:30–20:00, zwölf Wochen, 180 Euro.' } },
+        { id: 'b', text: { de: 'Autowerkstatt Meister & Sohn: Montag bis Freitag 7–17 Uhr, Samstag 9–13 Uhr geöffnet.' } },
+        { id: 'c', text: { de: 'Hausverwaltung Nord: 3-Zimmer-Wohnung, 78 Quadratmeter, Balkon, 780 Euro kalt, ab 1. Juli.' } },
+        { id: 'd', text: { de: 'Kita Sonnenschein: freie Plätze für Kinder ab drei Jahren, Aufnahme ab September.' } },
+        { id: 'e', text: { de: 'Sportverein Blau-Weiß: Fußball für Anfänger, mittwochs 19:30–21:00 Uhr in der Halle am Park.' } },
+        { id: 'f', text: { de: 'Radstation am Bahnhof: Reparatur aller Fahrräder, auch E-Bikes, Montag bis Samstag.' } },
+        { id: 'g', text: { de: 'Sprachzentrum Mitte: Intensivkurs Deutsch, Montag bis Freitag 9–12 Uhr, vier Wochen, 420 Euro.' } },
+        { id: 'h', text: { de: 'Café Löffel: sucht Aushilfe für Samstag und Sonntag, 10–16 Uhr, Erfahrung nicht nötig.' } },
+        { id: 'i', text: { de: 'Hallenbad West: Schwimmkurs für Erwachsene, samstags 10–11 Uhr, Anfänger willkommen.' } },
+        { id: 'j', text: { de: 'Physio am Markt: Krankengymnastik, Termine Montag bis Freitag zwischen 8 und 18 Uhr.' } },
+        { id: 'k', text: { de: 'Buchhandlung Seite 12: sucht Aushilfe für Samstage, 9–13 Uhr, gern Studierende.' } },
+        { id: 'l', text: { de: 'Zweirad Meyer: Verkauf von neuen und gebrauchten Fahrrädern, keine Reparaturen.' } },
+        { id: 'x', text: { de: 'keine Anzeige passt (x)' } }
+      ],
+      items: [
+        { id: 'l3-1', stem: { de: 'Anna arbeitet tagsüber und möchte zweimal pro Woche abends Deutsch lernen. Der Kurs soll nicht mehr als 200 Euro kosten.' }, key: 'a', why: { de: '„Abendkurs Deutsch B1, Dienstag und Donnerstag 18:30–20:00 … 180 Euro.“', fr: 'L’annonce dit : « „Abendkurs Deutsch B1, Dienstag und Donnerstag 18:30–20:00 … 180 Euro.“ »', en: 'The advert says: „Abendkurs Deutsch B1, Dienstag und Donnerstag 18:30–20:00 … 180 Euro.“', ar: 'دورة مسائية مرتين أسبوعياً بثمن مناسب.' } },
+        { id: 'l3-2', stem: { de: 'Herr Petrov braucht eine Werkstatt für sein Auto und kann nur am Samstag kommen.' }, key: 'b', why: { de: '„Autowerkstatt … Samstag 9–13 Uhr geöffnet.“', fr: 'L’annonce dit : « „Autowerkstatt … Samstag 9–13 Uhr geöffnet.“ »', en: 'The advert says: „Autowerkstatt … Samstag 9–13 Uhr geöffnet.“', ar: 'الورشة تفتح السبت.' } },
+        { id: 'l3-3', stem: { de: 'Familie Klein sucht eine Wohnung mit drei Zimmern und Balkon für höchstens 800 Euro.' }, key: 'c', why: { de: '„3-Zimmer-Wohnung, 78 Quadratmeter, Balkon, 780 Euro kalt.“', fr: 'L’annonce dit : « „3-Zimmer-Wohnung, 78 Quadratmeter, Balkon, 780 Euro kalt.“ »', en: 'The advert says: „3-Zimmer-Wohnung, 78 Quadratmeter, Balkon, 780 Euro kalt.“', ar: 'شقة ثلاث غرف بشرفة وثمن أقل من 800.' } },
+        { id: 'l3-4', stem: { de: 'Frau Yilmaz sucht ab September einen Platz im Kindergarten für ihren Sohn, der drei Jahre alt ist.' }, key: 'd', why: { de: '„Kita Sonnenschein: freie Plätze für Kinder ab drei Jahren, Aufnahme ab September.“', fr: 'L’annonce dit : « „Kita Sonnenschein: freie Plätze für Kinder ab drei Jahren, Aufnahme ab September.“ »', en: 'The advert says: „Kita Sonnenschein: freie Plätze für Kinder ab drei Jahren, Aufnahme ab September.“', ar: 'حضانة تقبل من ثلاث سنوات ابتداءً من سبتمبر.' } },
+        { id: 'l3-5', stem: { de: 'Tom möchte nach der Arbeit Fußball spielen. Er fängt gerade erst an und kann erst ab 19 Uhr.' }, key: 'e', why: { de: '„Fußball für Anfänger, mittwochs 19:30–21:00 Uhr …“', fr: 'L’annonce dit : « „Fußball für Anfänger, mittwochs 19:30–21:00 Uhr …“ »', en: 'The advert says: „Fußball für Anfänger, mittwochs 19:30–21:00 Uhr …“', ar: 'كرة القدم للمبتدئين بعد السابعة مساءً.' } },
+        { id: 'l3-6', stem: { de: 'Frau Schuster sucht eine Werkstatt, die auch ihr E-Bike repariert.' }, key: 'f', why: { de: '„Radstation am Bahnhof: Reparatur aller Fahrräder, auch E-Bikes …“', fr: 'L’annonce dit : « „Radstation am Bahnhof: Reparatur aller Fahrräder, auch E-Bikes …“ »', en: 'The advert says: „Radstation am Bahnhof: Reparatur aller Fahrräder, auch E-Bikes …“', ar: 'ورشة تصلح الدراجات الكهربائية أيضاً.' } },
+        { id: 'l3-7', stem: { de: 'Herr Alami möchte möglichst schnell Deutsch lernen: fünfmal pro Woche am Vormittag.' }, key: 'g', why: { de: '„Intensivkurs Deutsch, Montag bis Freitag 9–12 Uhr …“', fr: 'L’annonce dit : « „Intensivkurs Deutsch, Montag bis Freitag 9–12 Uhr …“ »', en: 'The advert says: „Intensivkurs Deutsch, Montag bis Freitag 9–12 Uhr …“', ar: 'دورة مكثفة كل صباح.' } },
+        { id: 'l3-8', stem: { de: 'Lea sucht einen Nebenjob am Wochenende in einem Café.' }, key: 'h', why: { de: '„Café Löffel: sucht Aushilfe für Samstag und Sonntag …“', fr: 'L’annonce dit : « „Café Löffel: sucht Aushilfe für Samstag und Sonntag …“ »', en: 'The advert says: „Café Löffel: sucht Aushilfe für Samstag und Sonntag …“', ar: 'مقهى يبحث عن مساعدة في نهاية الأسبوع.' } },
+        { id: 'l3-9', stem: { de: 'Herr Brandt möchte am Wochenende schwimmen lernen; er ist Anfänger.' }, key: 'i', why: { de: '„Schwimmkurs für Erwachsene, samstags 10–11 Uhr, Anfänger willkommen.“', fr: 'L’annonce dit : « „Schwimmkurs für Erwachsene, samstags 10–11 Uhr, Anfänger willkommen.“ »', en: 'The advert says: „Schwimmkurs für Erwachsene, samstags 10–11 Uhr, Anfänger willkommen.“', ar: 'دورة سباحة للكبار يوم السبت.' } },
+        { id: 'l3-10', stem: { de: 'Frau Neumann sucht eine Physiotherapie-Praxis mit Terminen vor 7 Uhr morgens.' }, key: 'x', why: { de: 'Keine Anzeige passt: „Physio am Markt“ bietet Termine nur zwischen 8 und 18 Uhr.', fr: 'Aucune annonce ne convient : « Physio am Markt » ne propose des rendez-vous qu’entre 8 et 18 heures.', en: 'No advert fits: „Physio am Markt“ offers appointments only between 8 and 18.', ar: 'لا توجد عيادة تفتح قبل السابعة صباحاً.' } }
+      ],
+      altOptions: [
+        { id: 'a', text: { de: 'Sprachschule Nord: Kurs Deutsch für den Beruf, abends, 2× pro Woche, 16 Wochen, 240 Euro.' } },
+        { id: 'b', text: { de: 'Fahrradwerkstatt Kette: Reparatur von Fahrrädern und E-Bikes, Montag bis Freitag 8–18 Uhr, Samstag 9–13 Uhr.' } },
+        { id: 'c', text: { de: 'Wohnungsgenossenschaft: 2-Zimmer-Wohnung, 54 Quadratmeter, kein Balkon, 590 Euro warm.' } },
+        { id: 'd', text: { de: 'Kita Regenbogen: Plätze für Kinder von eins bis drei Jahren, Aufnahme jederzeit.' } },
+        { id: 'e', text: { de: 'SV West: Volleyball für Erwachsene, Dienstag 20–21:30 Uhr, Anfänger willkommen.' } },
+        { id: 'f', text: { de: 'Schneiderei Blume: Änderungen und Reparaturen an Kleidung, auch samstags.' } },
+        { id: 'g', text: { de: 'Sprachzentrum Süd: Prüfungsvorbereitung telc B1, samstags 9–13 Uhr, sechs Termine.' } },
+        { id: 'h', text: { de: 'Bäckerei Krause: sucht Aushilfe für die Frühschicht, 5–9 Uhr, auch am Wochenende.' } },
+        { id: 'i', text: { de: 'Schwimmbad Nord: Kurs „Sicher schwimmen“ für Kinder ab fünf Jahren, freitags 16 Uhr.' } },
+        { id: 'j', text: { de: 'Autohaus Brandt: Werkstatt für alle Marken, Termine nur mit Anmeldung.' } },
+        { id: 'k', text: { de: 'Buchladen Seite 3: sucht Aushilfe für Samstage, 10–14 Uhr.' } },
+        { id: 'l', text: { de: 'Möbelhaus Klein: Verkauf und Lieferung, keine Reparaturen.' } },
+        { id: 'x', text: { de: 'keine Anzeige passt (x)' } }
+      ],
+      alt: [
+        { id: 'l3b-1', stem: { de: 'Herr Beck sucht einen Deutschkurs am Abend, der auf die Prüfung telc B1 vorbereitet.' }, key: 'g', why: { de: '„Prüfungsvorbereitung telc B1, samstags 9–13 Uhr …“', ar: 'دورة تحضير لامتحان telc B1.', fr: '„Prüfungsvorbereitung telc B1, samstags 9–13 Uhr …“', en: '„Prüfungsvorbereitung telc B1, samstags 9–13 Uhr …“' } },
+        { id: 'l3b-2', stem: { de: 'Frau Sommer braucht eine Werkstatt, die ihr E-Bike repariert, und kann nur am Samstag.' }, key: 'b', why: { de: '„Reparatur von Fahrrädern und E-Bikes … Samstag 9–13 Uhr.“', ar: 'ورشة تصلح الدراجات الكهربائية وتفتح السبت.', fr: '„Reparatur von Fahrrädern und E-Bikes … Samstag 9–13 Uhr.“', en: '„Reparatur von Fahrrädern und E-Bikes … Samstag 9–13 Uhr.“' } },
+        { id: 'l3b-3', stem: { de: 'Familie Roth sucht eine Wohnung mit zwei Zimmern für höchstens 600 Euro warm.' }, key: 'c', why: { de: '„2-Zimmer-Wohnung, 54 Quadratmeter … 590 Euro warm.“', ar: 'شقة غرفتين بأقل من 600 يورو شاملة التدفئة.', fr: '„2-Zimmer-Wohnung, 54 Quadratmeter … 590 Euro warm.“', en: '„2-Zimmer-Wohnung, 54 Quadratmeter … 590 Euro warm.“' } },
+        { id: 'l3b-4', stem: { de: 'Frau Dorn sucht einen Betreuungsplatz für ihren Sohn, der zwei Jahre alt ist.' }, key: 'd', why: { de: '„Plätze für Kinder von eins bis drei Jahren …“', ar: 'حضانة تقبل الأطفال من سنة إلى ثلاث.', fr: '„Plätze für Kinder von eins bis drei Jahren …“', en: '„Plätze für Kinder von eins bis drei Jahren …“' } },
+        { id: 'l3b-5', stem: { de: 'Herr Kraus möchte nach der Arbeit Volleyball spielen und ist Anfänger.' }, key: 'e', why: { de: '„Volleyball für Erwachsene, Dienstag 20–21:30 Uhr, Anfänger willkommen.“', ar: 'كرة طائرة للكبار مساءً للمبتدئين.', fr: '„Volleyball für Erwachsene, Dienstag 20–21:30 Uhr, Anfänger willkommen.“', en: '„Volleyball für Erwachsene, Dienstag 20–21:30 Uhr, Anfänger willkommen.“' } },
+        { id: 'l3b-6', stem: { de: 'Frau Peters hat eine Hose, die zu lang ist, und braucht eine Änderung.' }, key: 'f', why: { de: '„Änderungen und Reparaturen an Kleidung, auch samstags.“', ar: 'خياطة تعدّل الملابس.', fr: '„Änderungen und Reparaturen an Kleidung, auch samstags.“', en: '„Änderungen und Reparaturen an Kleidung, auch samstags.“' } },
+        { id: 'l3b-7', stem: { de: 'Herr Yildiz sucht einen Nebenjob am frühen Morgen, auch am Wochenende.' }, key: 'h', why: { de: '„sucht Aushilfe für die Frühschicht, 5–9 Uhr, auch am Wochenende.“', ar: 'عمل صباحي باكر في نهاية الأسبوع.', fr: '„sucht Aushilfe für die Frühschicht, 5–9 Uhr, auch am Wochenende.“', en: '„sucht Aushilfe für die Frühschicht, 5–9 Uhr, auch am Wochenende.“' } },
+        { id: 'l3b-8', stem: { de: 'Frau Albrecht möchte, dass ihr Kind schwimmen lernt; es ist sechs Jahre alt.' }, key: 'i', why: { de: '„Kurs „Sicher schwimmen“ für Kinder ab fünf Jahren, freitags 16 Uhr.“', ar: 'دورة سباحة للأطفال من خمس سنوات.', fr: '„Kurs „Sicher schwimmen“ für Kinder ab fünf Jahren, freitags 16 Uhr.“', en: '„Kurs „Sicher schwimmen“ für Kinder ab fünf Jahren, freitags 16 Uhr.“' } },
+        { id: 'l3b-9', stem: { de: 'Herr Wolf braucht einen Termin in einer Autowerkstatt für nächste Woche.' }, key: 'j', why: { de: '„Werkstatt für alle Marken, Termine nur mit Anmeldung.“', ar: 'ورشة سيارات بموعد مسبق.', fr: '„Werkstatt für alle Marken, Termine nur mit Anmeldung.“', en: '„Werkstatt für alle Marken, Termine nur mit Anmeldung.“' } },
+        { id: 'l3b-10', stem: { de: 'Frau Neumann sucht eine Reinigung, die auch Bettwäsche wäscht.' }, key: 'x', why: { de: 'Keine Anzeige passt: unter den zwölf Anzeigen ist keine Reinigung und keine Wäscherei.', ar: 'لا يوجد إعلان لمغسلة أو تنظيف.', fr: 'Keine Anzeige passt: unter den zwölf Anzeigen ist keine Reinigung und keine Wäscherei.', en: 'Keine Anzeige passt: unter den zwölf Anzeigen ist keine Reinigung und keine Wäscherei.' } }
+      ],
+
+    },
+    {
+      id: 's1', group: 'sb', num: 1, type: 'gapmc',
+      title: { de: 'Sprachbausteine', ar: 'البوابة اللغوية', fr: 'Structures de la langue', en: 'Language elements' },
+      instr: {
+        de: 'Lesen Sie den Brief. Wählen Sie für jede Lücke das richtige Wort.',
+        ar: 'اقرأ الرسالة، ثم اختر الكلمة الصحيحة لكل فراغ.',
+        fr: 'Lisez la lettre. Choisissez le mot correct pour chaque lacune.',
+        en: 'Read the letter. Choose the correct word for each gap.'
+      },
+      text: { de: 'Sehr geehrte Frau Berger,\n\nvielen Dank für Ihre Anfrage {{1}} unserem Deutschkurs. Gerne {{2}} ich Ihnen die wichtigsten Informationen.\n\nDer Kurs beginnt am 8. April und {{3}} zwölf Wochen. Der Unterricht findet {{4}} Dienstag und Donnerstag statt, jeweils von 18:00 bis 19:30 Uhr. Geleitet {{5}} die Gruppe von einer erfahrenen Lehrerin.\n\nDer Kurs {{6}} 240 Euro. Sie können den Betrag {{7}} Rechnung überweisen. Eine Ermäßigung ist leider nicht {{8}}, weil der Kurs bereits sehr günstig ist.\n\nBitte {{9}} Sie das Anmeldeformular bis zum 1. April zurück. Wenn Sie Fragen haben, {{10}} Sie mich jederzeit anrufen.\n\nMit freundlichen Grüßen\nM. Keller' },
+      items: [
+        { id: 's1-1', n: 1, opts: ['zu', 'auf', 'über'], key: 0, why: { de: '„eine Anfrage zu etwas“ steht mit Dativ: zu unserem Deutschkurs.', fr: '« eine Anfrage zu etwas » se construit avec le datif : zu unserem Deutschkurs.', en: '„eine Anfrage zu etwas“ takes the dative: zu unserem Deutschkurs.', ar: 'التعبير الصحيح Anfrage zu مع المجرور: zu unserem Deutschkurs.' } },
+        { id: 's1-2', n: 2, opts: ['gebe', 'gibt', 'geben'], key: 0, why: { de: 'Ich gebe – 1. Person Singular.', fr: 'Ich gebe — 1re personne du singulier.', en: 'Ich gebe — first person singular.', ar: 'الفاعل أنا، فالفعل gebe.' } },
+        { id: 's1-3', n: 3, opts: ['dauert', 'dauern', 'dauerte'], key: 0, why: { de: 'Der Kurs (3. Person Singular) dauert.', fr: 'Le cours (3e personne du singulier) dure : dauert.', en: 'The course (third person singular) lasts: dauert.', ar: 'الفاعل مفرد غائب، فالفعل dauert.' } },
+        { id: 's1-4', n: 4, opts: ['an', 'am', 'im'], key: 1, why: { de: 'am Dienstag – Wochentage mit an + dem.', fr: 'am Dienstag — les jours de la semaine avec an + dem.', en: 'am Dienstag — weekdays with an + dem.', ar: 'أيام الأسبوع تأخذ am.' } },
+        { id: 's1-5', n: 5, opts: ['wird', 'werden', 'wurde'], key: 0, why: { de: 'Passiv Präsens mit Singular: „Die Gruppe wird … geleitet.“', fr: 'Passif au présent, sujet au singulier : « Die Gruppe wird … geleitet. »', en: 'Present passive with a singular subject: „Die Gruppe wird … geleitet.“', ar: 'مبني للمجهول في الحاضر مع مفرد: wird geleitet.' } },
+        { id: 's1-6', n: 6, opts: ['kostet', 'kosten', 'kostete'], key: 0, why: { de: 'Der Kurs ist Singular und die Aussage gilt jetzt, deshalb kostet.', fr: 'Le cours est au singulier et l’énoncé vaut maintenant : kostet.', en: 'The course is singular and the statement is in the present: kostet.', ar: 'الفاعل مفرد والزمن حاضر، فالفعل kostet.' } },
+        { id: 's1-7', n: 7, opts: ['per', 'mit', 'von'], key: 0, why: { de: '„per Rechnung“ ist die feste Wendung.', fr: '« per Rechnung » est l’expression figée.', en: '„per Rechnung“ is the fixed phrase.', ar: 'التعبير الثابت هو per Rechnung.' } },
+        { id: 's1-8', n: 8, opts: ['möglich', 'möglichst', 'ermöglichen'], key: 0, why: { de: '„nicht möglich“ – Adjektiv nach sein.', fr: '« nicht möglich » — adjectif après sein.', en: '„nicht möglich“ — adjective after sein.', ar: 'الصفة möglich بعد sein.' } },
+        { id: 's1-9', n: 9, opts: ['schicken', 'schickt', 'schickten'], key: 0, why: { de: 'Bitte schicken Sie – Imperativ mit Sie + Infinitiv.', fr: 'Bitte schicken Sie — impératif avec Sie + infinitif.', en: 'Bitte schicken Sie — imperative with Sie + infinitive.', ar: 'صيغة الأمر مع Sie تأخذ المصدر schicken.' } },
+        { id: 's1-10', n: 10, opts: ['können', 'kann', 'könnte'], key: 0, why: { de: '… können Sie mich anrufen – Modalverb mit Sie.', fr: '… können Sie mich anrufen — verbe de modalité avec Sie.', en: '… können Sie mich anrufen — modal verb with Sie.', ar: 'مع Sie نستعمل können.' } }
+      ],
+      alt: [
+        { id: 's1b-1', n: 1, opts: ['bestellt', 'bestellen', 'bestellte'], key: 0, why: { de: '„am 3. Mai habe ich … einen Schreibtisch bestellt“ — Perfekt mit haben.', ar: 'صيغة الماضي التام: bestellt.', fr: '„am 3. Mai habe ich … einen Schreibtisch bestellt“ — passé composé avec haben.', en: '„am 3. Mai habe ich … einen Schreibtisch bestellt“ — perfect tense with haben.' } },
+        { id: 's1b-2', n: 2, opts: ['zugesagt', 'zugesprochen', 'zugegeben'], key: 0, why: { de: '„Die Lieferung war für den 10. Mai zugesagt“ — etwas wird verbindlich versprochen.', ar: '«zugesagt» تعني الوعد الملزم بالتسليم.', fr: '„Die Lieferung war für den 10. Mai zugesagt“ — promesse ferme.', en: '„Die Lieferung war für den 10. Mai zugesagt“ — a firm promise.' } },
+        { id: 's1b-3', n: 3, opts: ['inzwischen', 'zuletzt', 'sofort'], key: 0, why: { de: '„Ich habe inzwischen dreimal angerufen“ — von damals bis jetzt.', ar: '«inzwischen» تعني من ذلك الحين إلى الآن.', fr: '„Ich habe inzwischen dreimal angerufen“ — de ce moment jusqu’à maintenant.', en: '„Ich habe inzwischen dreimal angerufen“ — from then until now.' } },
+        { id: 's1b-4', n: 4, opts: ['Obwohl', 'Trotzdem', 'Weil'], key: 0, why: { de: '„Obwohl ich Verständnis habe, erwarte ich doch eine klare Antwort“ — Gegensatz im Nebensatz.', ar: '«Obwohl» تفتتح جملة تناقض.', fr: '„Obwohl ich Verständnis habe, erwarte ich doch …“ — concession.', en: '„Obwohl ich Verständnis habe, erwarte ich doch …“ — concession.' } },
+        { id: 's1b-5', n: 5, opts: ['mit', 'über', 'auf'], key: 0, why: { de: '„Bitte teilen Sie mir mit, wann …“ — mitteilen mit Dativ.', ar: '«mitteilen» يأخذ مفعولاً غير مباشر مع mit.', fr: '„Bitte teilen Sie mir mit, wann …“ — mitteilen + datif.', en: '„Bitte teilen Sie mir mit, wann …“ — mitteilen takes a dative.' } },
+        { id: 's1b-6', n: 6, opts: ['Falls', 'Sobald', 'Damit'], key: 0, why: { de: '„Falls die Lieferung nicht möglich ist, …“ — Bedingung.', ar: '«Falls» شرط بمعنى «إذا».', fr: '„Falls die Lieferung nicht möglich ist, …“ — condition.', en: '„Falls die Lieferung nicht möglich ist, …“ — condition.' } },
+        { id: 's1b-7', n: 7, opts: ['werde', 'würde', 'werden'], key: 0, why: { de: '„… werde ich vom Kauf zurücktreten“ — Futur mit werden, ich-Form.', ar: '«werde» صيغة المستقبل مع أنا.', fr: '„… werde ich vom Kauf zurücktreten“ — futur, 1re personne.', en: '„… werde ich vom Kauf zurücktreten“ — future, first person.' } },
+        { id: 's1b-8', n: 8, opts: ['gebe', 'gibt', 'geben'], key: 0, why: { de: '„Ich gebe Ihnen bis Freitag Zeit“ — ich-Form von geben.', ar: '«gebe» صيغة أنا من geben.', fr: '„Ich gebe Ihnen bis Freitag Zeit“ — 1re personne de geben.', en: '„Ich gebe Ihnen bis Freitag Zeit“ — first person of geben.' } },
+        { id: 's1b-9', n: 9, opts: ['wende', 'wendet', 'wenden'], key: 0, why: { de: '„Danach wende ich mich an …“ — ich-Form, reflexive Wendung.', ar: '«wende» مع الضمير: ich wende mich an.', fr: '„Danach wende ich mich an …“ — forme réfléchie, 1re personne.', en: '„Danach wende ich mich an …“ — reflexive, first person.' } },
+        { id: 's1b-10', n: 10, opts: ['Mit', 'Von', 'Bei'], key: 0, why: { de: '„Mit freundlichen Grüßen“ — feste Grußformel.', ar: '«Mit freundlichen Grüßen» خاتمة ثابتة.', fr: '„Mit freundlichen Grüßen“ — formule de politesse finale.', en: '„Mit freundlichen Grüßen“ — the fixed closing formula.' } }
+      ],
+
+    },
+    { id: 'h1', group: 'hoeren', num: 1, type: 'tf', audio: 'b1-h1.mp3', audio2: 'b1-h1-satz2.mp3', plays: 1,
+      title: { de: 'Hören', ar: 'الاستماع', fr: 'Compréhension orale', en: 'Listening' },
+      instr: {
+        de: 'Sie hören fünf kurze Meinungen zum selben Thema. Sind die Aussagen richtig oder falsch? In der Prüfung hören Sie die Aufnahme einmal.',
+        ar: 'تسمع خمسة آراء قصيرة في الموضوع نفسه. حدّد إن كانت كل عبارة صحيحة أم خاطئة. في الامتحان تُسمع التسجيل مرة واحدة.',
+        fr: 'Vous entendez cinq courtes opinions sur le même sujet. Les affirmations sont-elles vraies ou fausses ? À l’examen, vous écoutez l’enregistrement une fois.',
+        en: 'You hear five short opinions on the same topic. Are the statements true or false? In the exam you hear the recording once.'
+      },
+      items: [
+        { id: 'h1-1', stem: { de: 'Die erste Person fährt auch im Winter mit dem Fahrrad.' }, key: true, why: { de: '„Ich fahre jeden Morgen mit dem Fahrrad, auch im Winter.“', fr: 'On entend : « „Ich fahre jeden Morgen mit dem Fahrrad, auch im Winter.“ »', en: 'You hear: „Ich fahre jeden Morgen mit dem Fahrrad, auch im Winter.“', ar: 'تقول إنها تركب الدراجة كل صباح حتى في الشتاء.' } },
+        { id: 'h1-2', stem: { de: 'Die zweite Person fährt mit dem Auto zur Arbeit.' }, key: false, why: { de: '„Ich nehme die S-Bahn. Ein Auto habe ich nicht mehr …“', fr: 'On entend : « „Ich nehme die S-Bahn. Ein Auto habe ich nicht mehr …“ »', en: 'You hear: „Ich nehme die S-Bahn. Ein Auto habe ich nicht mehr …“', ar: 'يستخدم القطار ولا يملك سيارة.' } },
+        { id: 'h1-3', stem: { de: 'Die dritte Person geht zu Fuß, weil der Bus oft ausfällt.' }, key: true, why: { de: '„Früher habe ich den Bus genommen, aber der fällt oft aus.“', fr: 'On entend : « „Früher habe ich den Bus genommen, aber der fällt oft aus.“ »', en: 'You hear: „Früher habe ich den Bus genommen, aber der fällt oft aus.“', ar: 'كانت تستعمل الحافلة لكنها تتوقف كثيراً، فصارت تمشي.' } },
+        { id: 'h1-4', stem: { de: 'Die vierte Person fährt die ganze Strecke mit dem Auto.' }, key: false, why: { de: '„… aber nur bis zum Parkplatz am Bahnhof, dann weiter mit dem Zug.“', fr: 'On entend : « „… aber nur bis zum Parkplatz am Bahnhof, dann weiter mit dem Zug.“ »', en: 'You hear: „… aber nur bis zum Parkplatz am Bahnhof, dann weiter mit dem Zug.“', ar: 'يقود فقط إلى موقف المحطة ثم يكمل بالقطار.' } },
+        { id: 'h1-5', stem: { de: 'Die fünfte Person ist nur zweimal pro Woche im Büro.' }, key: true, why: { de: '„Nur zweimal pro Woche gehe ich ins Büro …“', fr: 'On entend : « „Nur zweimal pro Woche gehe ich ins Büro …“ »', en: 'You hear: „Nur zweimal pro Woche gehe ich ins Büro …“', ar: 'تذهب إلى المكتب مرتين في الأسبوع فقط.' } }
+      ],
+      alt: [
+        { id: 'h1b-1', stem: { de: 'Die erste Person besucht am Sonntag ihre Eltern.' }, key: true, why: { de: '„… und sonntags besuche ich meine Eltern.“', ar: 'الأحد تزور والديها.', fr: '„… et le dimanche je rends visite à mes parents.“', en: '„… and on Sundays I visit my parents.“' } },
+        { id: 'h1b-2', stem: { de: 'Die zweite Person fährt am Wochenende meistens ans Meer.' }, key: false, why: { de: 'Sie fährt „an den See“, also an einen See, nicht ans Meer.', ar: 'تذهب إلى بحيرة لا إلى البحر.', fr: 'Elle va « an den See », un lac, pas à la mer.', en: 'She goes to a lake, not to the sea.' } },
+        { id: 'h1b-3', stem: { de: 'Die dritte Person arbeitet am Wochenende weiterhin viel.' }, key: false, why: { de: '„Früher habe ich am Wochenende viel gearbeitet, heute versuche ich, frei zu haben.“', ar: 'سابقاً كانت تعمل في نهاية الأسبوع، أما الآن فلا.', fr: '„Avant je travaillais beaucoup le week-end, aujourd’hui j’essaie d’être libre.“', en: '„I used to work a lot at weekends, now I try to be free.“' } },
+        { id: 'h1b-4', stem: { de: 'Die vierte Person spielt am Wochenende Fußball.' }, key: true, why: { de: '„Am Wochenende spiele ich Fußball im Verein …“', ar: 'يلعب كرة القدم في نهاية الأسبوع.', fr: '„Le week-end je joue au football en club …“', en: '„At the weekend I play football at my club …“' } },
+        { id: 'h1b-5', stem: { de: 'Die fünfte Person steht am Wochenende früh auf.' }, key: false, why: { de: '„Ich schlafe am Wochenende länger … Frühstück gibt es dann um elf.“', ar: 'تنام أطول وتفطر في الحادية عشرة.', fr: '„Je dors plus longtemps le week-end … le petit-déjeuner à onze heures.“', en: '„I sleep longer at weekends … breakfast is at eleven.“' } }
+      ],
+
+    },
+    {
+      id: 'h2', group: 'hoeren', num: 2, type: 'tf', audio: 'b1-h2.mp3', audio2: 'b1-h2-satz2-small.mp3', plays: 2,
+      title: { de: 'Hören', ar: 'الاستماع', fr: 'Compréhension orale', en: 'Listening' },
+      instr: {
+        de: 'Sie hören ein Interview. Sind die Aussagen richtig oder falsch?',
+        ar: 'تسمع مقابلة، ثم حدّد إن كانت كل عبارة صحيحة أم خاطئة. في الامتحان تُسمع المقابلة مرتين.',
+        fr: 'Vous entendez une interview. Les affirmations sont-elles vraies ou fausses ? À l’examen, vous écoutez l’entretien deux fois.',
+        en: 'You hear an interview. Are the statements true or false? In the exam you hear it twice.'
+      },
+      items: [
+        { id: 'h2-1', stem: { de: 'Frau Weber ist wegen der neuen Stelle ihres Mannes umgezogen.' }, key: true, why: { de: '„Mein Mann hat eine neue Stelle bekommen …“', fr: 'On entend : « „Mein Mann hat eine neue Stelle bekommen …“ »', en: 'You hear: „Mein Mann hat eine neue Stelle bekommen …“', ar: 'زوجها حصل على عمل جديد، وهذا سبب الانتقال.' } },
+        { id: 'h2-2', stem: { de: 'Die Wohnung in Hamburg war billiger als in Leipzig.' }, key: false, why: { de: 'Sie sagt, die Wohnung in Hamburg war zu teuer.', fr: 'Elle dit que l’appartement de Hambourg était trop cher.', en: 'She says the flat in Hamburg was too expensive.', ar: 'قالت إن شقة هامبورغ كانت غالية جداً.' } },
+        { id: 'h2-3', stem: { de: 'Frau Weber arbeitet jeden Tag im Büro.' }, key: false, why: { de: 'Sie arbeitet nur zwei Tage pro Woche von zu Hause, aber nicht jeden Tag im Büro.', fr: 'Elle travaille seulement deux jours par semaine depuis chez elle, mais pas tous les jours au bureau.', en: 'She works from home only two days a week, not every day at the office.', ar: 'تعمل يومين من البيت أسبوعياً، وليس كل يوم في المكتب.' } },
+        { id: 'h2-4', stem: { de: 'Sie hat einen Sprachkurs gemacht, um Leute kennenzulernen.' }, key: true, why: { de: '„Deshalb habe ich einen Sprachkurs besucht … Dort habe ich viele Leute kennengelernt.“', fr: 'On entend : « „Deshalb habe ich einen Sprachkurs besucht … Dort habe ich viele Leute kennengelernt.“ »', en: 'You hear: „Deshalb habe ich einen Sprachkurs besucht … Dort habe ich viele Leute kennengelernt.“', ar: 'التحقت بدورة لغة وتعرفت على أناس هناك.' } },
+        { id: 'h2-5', stem: { de: 'In Leipzig fährt sie mit der U-Bahn zur Arbeit.' }, key: false, why: { de: 'In Leipzig fährt sie mit dem Fahrrad, mit der U-Bahn fuhr sie in Hamburg.', fr: 'À Leipzig elle va à vélo ; le métro, c’était à Hambourg.', en: 'In Leipzig she cycles; she took the U-Bahn in Hamburg.', ar: 'في لايبزيغ تذهب بالدراجة، والمترو كان في هامبورغ.' } },
+        { id: 'h2-6', stem: { de: 'Der Arbeitsweg dauert jetzt zwanzig Minuten.' }, key: true, why: { de: '„… das dauert nur zwanzig Minuten.“', fr: 'On entend : « „… das dauert nur zwanzig Minuten.“ »', en: 'You hear: „… das dauert nur zwanzig Minuten.“', ar: 'المسافة تستغرق عشرين دقيقة فقط.' } },
+        { id: 'h2-7', stem: { de: 'Sie fährt einmal im Jahr nach Hamburg.' }, key: false, why: { de: '„Wir fahren zweimal im Jahr nach Hamburg.“', fr: 'On entend : « „Wir fahren zweimal im Jahr nach Hamburg.“ »', en: 'You hear: „Wir fahren zweimal im Jahr nach Hamburg.“', ar: 'تذهب مرتين في السنة لا مرة واحدة.' } },
+        { id: 'h2-8', stem: { de: 'Im Winter ist das Wetter in Leipzig oft grau.' }, key: true, why: { de: '„Im Winter bleibt es hier oft grau …“', fr: 'On entend : « „Im Winter bleibt es hier oft grau …“ »', en: 'You hear: „Im Winter bleibt es hier oft grau …“', ar: 'الشتاء في لايبزيغ غالباً رمادي.' } },
+        { id: 'h2-9', stem: { de: 'Sie rät, den Umzug in einer Woche zu schaffen.' }, key: false, why: { de: 'Sie rät das Gegenteil: „Man sollte nicht alles in einer Woche schaffen wollen.“', fr: 'Elle conseille le contraire : « Man sollte nicht alles in einer Woche schaffen wollen. »', en: 'She advises the opposite: „Man sollte nicht alles in einer Woche schaffen wollen.“', ar: 'تنصح بالعكس: ألا ينجز كل شيء في أسبوع.' } },
+        { id: 'h2-10', stem: { de: 'Sie empfiehlt, Kontakte über einen Verein oder einen Kurs zu suchen.' }, key: true, why: { de: '„… zum Beispiel in einem Verein oder in einem Kurs.“', fr: 'On entend : « „… zum Beispiel in einem Verein oder in einem Kurs.“ »', en: 'You hear: „… zum Beispiel in einem Verein oder in einem Kurs.“', ar: 'تنصح بالبحث عن معارف عبر جمعية أو دورة.' } }
+      ],
+      alt: [
+        { id: 'h2b-1', stem: { de: 'Frau Albers hat das Café gegründet, weil sie einen alten Stuhl nicht wegwerfen wollte.' }, key: true, why: { de: '„Ich habe vor drei Jahren einen alten Stuhl wegwerfen wollen.“', ar: 'أرادت إصلاح كرسي قديم بدل رميه.', fr: 'Elle voulait réparer une vieille chaise au lieu de la jeter.', en: 'She wanted to repair an old chair instead of throwing it away.' } },
+        { id: 'h2b-2', stem: { de: 'Sie hatte vorher Freunde, die reparieren konnten.' }, key: false, why: { de: '„Ich kannte aber niemanden, der das kann.“', ar: 'لم تكن تعرف أحداً يستطيع الإصلاح.', fr: '„Je ne connaissais personne qui sache le faire.“', en: '„I did not know anyone who could do it.“' } },
+        { id: 'h2b-3', stem: { de: 'Das Café ist jeden ersten Samstag im Monat geöffnet.' }, key: true, why: { de: '„Jeden ersten Samstag im Monat treffen wir uns von zehn bis vierzehn Uhr …“', ar: 'يفتح كل سبت أول من الشهر.', fr: '„Le premier samedi du mois, de dix à quatorze heures.“', en: '„Every first Saturday of the month, ten to two.“' } },
+        { id: 'h2b-4', stem: { de: 'Die Helfer werden für ihre Arbeit bezahlt.' }, key: false, why: { de: '„Vier Ehrenamtliche helfen beim Reparieren …“', ar: 'المساعدون متطوعون بلا أجر.', fr: '„Vier Ehrenamtliche helfen …“ — bénévoles.', en: '„Vier Ehrenamtliche helfen …“ — volunteers.' } },
+        { id: 'h2b-5', stem: { de: 'Besucher zahlen nichts, können aber für Material spenden.' }, key: true, why: { de: '„Die Besucher … zahlen nichts. Wer möchte, gibt eine Spende für Material.“', ar: 'لا يدفعون شيئاً، والتبرع اختياري.', fr: 'Les visiteurs ne paient rien, un don est possible.', en: 'Visitors pay nothing; a donation is optional.' } },
+        { id: 'h2b-6', stem: { de: 'Handys werden auch repariert.' }, key: false, why: { de: '„Handys reparieren wir nicht, dafür fehlt uns das Werkzeug.“', ar: 'الهواتف لا تُصلح لعدم توفر الأدوات.', fr: '„Nous ne réparons pas les portables, faute d’outils.“', en: '„We do not repair phones, we lack the tools.“' } },
+        { id: 'h2b-7', stem: { de: 'Geräte mit Garantie werden nicht geöffnet.' }, key: true, why: { de: '„Wir öffnen nichts, was noch Garantie hat …“', ar: 'لا يفتحون ما لا يزال تحت الضمان.', fr: '„Nous n’ouvrons rien qui soit encore sous garantie.“', en: '„We open nothing that is still under warranty.“' } },
+        { id: 'h2b-8', stem: { de: 'Der Besucher darf das Gerät abgeben und später abholen.' }, key: false, why: { de: '„Außerdem muss der Besucher dabeibleiben und zuschauen.“', ar: 'على الزائر البقاء والمشاهدة.', fr: '„Le visiteur doit rester et regarder.“', en: '„The visitor must stay and watch.“' } },
+        { id: 'h2b-9', stem: { de: 'Etwa ein Drittel der Geräte kann repariert werden.' }, key: true, why: { de: '„Etwa ein Drittel der Geräte können wir retten.“', ar: 'يمكن إنقاذ نحو ثلث الأجهزة.', fr: '„Environ un tiers des appareils peuvent être sauvés.“', en: '„About a third of the devices can be saved.“' } },
+        { id: 'h2b-10', stem: { de: 'Die Stadt stellt dem Café den Raum kostenlos zur Verfügung.' }, key: false, why: { de: 'Das ist ein Wunsch: „… dass die Stadt uns einen Raum kostenlos gibt“.', ar: 'هذا أمنية وليس واقعاً حالياً.', fr: 'C’est un souhait, pas la situation actuelle.', en: 'That is a wish, not the current situation.' } }
+      ],
+
+    },
+    { id: 'h3', group: 'hoeren', num: 3, type: 'tf', audio: 'b1-h3.mp3', audio2: 'b1-h3-satz2-small.mp3', plays: 2,
+      title: { de: 'Hören', ar: 'الاستماع', fr: 'Compréhension orale', en: 'Listening' },
+      instr: {
+        de: 'Sie hören fünf kurze Texte aus dem Alltag. Sind die Aussagen richtig oder falsch? In der Prüfung hören Sie jeden Text zweimal.',
+        ar: 'تسمع خمسة نصوص قصيرة من الحياة اليومية. حدّد إن كانت كل عبارة صحيحة أم خاطئة. في الامتحان يُسمع كل نص مرتين.',
+        fr: 'Vous entendez cinq courts textes de la vie quotidienne. Les affirmations sont-elles vraies ou fausses ? À l’examen, vous écoutez chaque texte deux fois.',
+        en: 'You hear five short everyday texts. Are the statements true or false? In the exam you hear each text twice.'
+      },
+      items: [
+        { id: 'h3-1', stem: { de: 'Die Lieferung kommt am Montag.' }, key: false, why: { de: 'Montag ist das Lager geschlossen; man einigt sich auf Mittwoch um neun Uhr.', fr: 'Lundi l’entrepôt est fermé ; ils se mettent d’accord sur mercredi à neuf heures.', en: 'The warehouse is closed on Monday; they agree on Wednesday at nine.', ar: 'المخزن مغلق الاثنين، فاتفقا على الأربعاء التاسعة.' } },
+        { id: 'h3-2', stem: { de: 'Man muss in Hannover umsteigen.' }, key: true, why: { de: '„Ja, in Hannover. Sie sind etwa eine Stunde länger unterwegs.“', fr: 'On entend : « „Ja, in Hannover. Sie sind etwa eine Stunde länger unterwegs.“ »', en: 'You hear: „Ja, in Hannover. Sie sind etwa eine Stunde länger unterwegs.“', ar: 'يجب التغيير في هانوفر.' } },
+        { id: 'h3-3', stem: { de: 'Der Patient bekommt einen Termin um 8:15 Uhr.' }, key: false, why: { de: 'Acht Uhr fünfzehn wäre nur bei Doktor Klein; der Patient wählt elf Uhr.', fr: 'Huit heures et quart n’était possible que chez le docteur Klein ; le patient choisit onze heures.', en: '8:15 was only available with Dr Klein; the patient chooses eleven.', ar: 'الثامنة والربع عند طبيب آخر، والمريض اختار الحادية عشرة.' } },
+        { id: 'h3-4', stem: { de: 'Die Wohnung hat keinen Balkon, aber man kann den Garten mitbenutzen.' }, key: true, why: { de: '„Einen Balkon leider nicht. Aber Sie können den Garten mitbenutzen.“', fr: 'On entend : « „Einen Balkon leider nicht. Aber Sie können den Garten mitbenutzen.“ »', en: 'You hear: „Einen Balkon leider nicht. Aber Sie können den Garten mitbenutzen.“', ar: 'لا شرفة، لكن يمكن استخدام الحديقة.' } },
+        { id: 'h3-5', stem: { de: 'Für den Einstufungstest muss man sich vorher anmelden.' }, key: false, why: { de: '„Nein, kommen Sie einfach zehn Minuten früher.“', fr: 'On entend : « „Nein, kommen Sie einfach zehn Minuten früher.“ »', en: 'You hear: „Nein, kommen Sie einfach zehn Minuten früher.“', ar: 'لا حاجة لتسجيل مسبق، يكفي الحضور قبل عشر دقائق.' } }
+      ],
+      alt: [
+        { id: 'h3b-1', stem: { de: 'Der Zug um 15:05 hat zehn Minuten Verspätung.' }, key: true, why: { de: '„Der Zug hat zehn Minuten Verspätung.“', ar: 'القطار متأخر عشر دقائق.', fr: '„Le train a dix minutes de retard.“', en: '„The train is ten minutes late.“' } },
+        { id: 'h3b-2', stem: { de: 'Am Nachmittag scheint die Sonne.' }, key: true, why: { de: '„… ab Mittag scheint die Sonne.“', ar: 'بعد الظهر تشرق الشمس.', fr: '„… à partir de midi le soleil brille.“', en: '„… from midday the sun shines.“' } },
+        { id: 'h3b-3', stem: { de: 'Die Person isst zu Hause zu Abend.' }, key: false, why: { de: '„Kannst du schon essen? Ich esse dann unterwegs.“', ar: 'ستأكل في الطريق لا في البيت.', fr: 'Elle mangera en route, pas à la maison.', en: 'She will eat on the way, not at home.' } },
+        { id: 'h3b-4', stem: { de: 'Die Bäckerei schließt später als das Geschäft.' }, key: true, why: { de: '„Die Bäckerei im Erdgeschoss bleibt noch eine Stunde länger geöffnet.“', ar: 'المخبز يبقى مفتوحاً ساعة إضافية.', fr: 'La boulangerie reste ouverte une heure de plus.', en: 'The bakery stays open an hour longer.' } },
+        { id: 'h3b-5', stem: { de: 'Die Praxis ist direkt an der Straße.' }, key: false, why: { de: '„Der Eingang ist nicht an der Straße“, sondern im Hinterhof.', ar: 'المدخل في الفناء الخلفي لا على الشارع.', fr: 'L’entrée est dans la cour, pas sur la rue.', en: 'The entrance is in the courtyard, not on the street.' } }
+      ],
+
+    }
+,
+    { id: 's2', group: 'sb', num: 2, type: 'gapbank',
+      title: { de: 'Sprachbausteine', ar: 'البوابة اللغوية', fr: 'Structures de la langue', en: 'Language elements' },
+      instr: {
+        de: 'Lesen Sie den Brief. Wählen Sie für jede Lücke das passende Wort aus dem Kasten (a bis o). Fünf Wörter bleiben übrig.',
+        ar: 'اقرأ الرسالة، واختر لكل فراغ الكلمة المناسبة من الصندوق (من a إلى o). تبقى خمس كلمات زائدة.',
+        fr: 'Lisez la lettre. Choisissez pour chaque lacune le mot qui convient dans la liste (a à o). Cinq mots restent inutilisés.',
+        en: 'Read the letter. Choose the fitting word from the box (a to o) for each gap. Five words are left over.'
+      },
+      text2: { de: 'Sehr geehrte Frau Yilmaz,\n\nich habe Ihre Anzeige gelesen und {{1}} mich sehr über die Wohnung gefreut. Sie liegt genau in dem Viertel, {{2}} ich seit zwei Jahren arbeite.\n\nIch bin {{3}} Beruf Lehrerin und arbeite {{4}} einer Schule in der Nähe. {{5}} ich allein wohne, brauche ich nur zwei Zimmer.\n\n{{6}} Sie mir bitte mitteilen, {{7}} die Wohnung noch frei ist? Ich {{8}} sie gern am Wochenende besichtigen. {{9}} Sie mir einen Termin nennen könnten, wäre ich Ihnen dankbar.\n\n{{10}} freundlichen Grüßen\nS. Krüger' },
+      text: { de: 'Sehr geehrte Frau Sommer,\n\nvielen Dank für Ihre E-Mail vom 3. Mai. Ich habe {{1}} über Ihre Anzeige gefreut und {{2}} gern um die Stelle als Kursleiterin bewerben.\n\nIch arbeite {{3}} fünf Jahren als Deutschlehrerin und habe viel Erfahrung mit Gruppen von acht bis zwanzig Personen. {{4}} ich zurzeit an einer anderen Schule unterrichte, könnte ich ab September anfangen. {{5}} habe ich an den Abenden Zeit, weil ich nur vormittags arbeite.\n\nIch {{6}} mich freuen, wenn Sie mir einen Termin nennen {{7}}. {{8}} geben Sie mir bis Ende Mai Bescheid. {{9}} Sie noch Fragen haben, rufen Sie mich jederzeit an.\n\n{{10}} freundlichen Grüßen\nA. Keller' },
+      bank: ['mich', 'möchte', 'seit', 'Obwohl', 'Deshalb', 'würde', 'könnten', 'Bitte', 'Falls', 'Mit', 'trotzdem', 'während', 'ohne', 'damit', 'bewerben'],
+      items: [
+        { id: 's2-1', n: 1, key: 0, why: { de: '„Ich habe mich über Ihre Anzeige gefreut“ — reflexive Form nach „sich freuen über“.', fr: '« Ich habe mich über Ihre Anzeige gefreut » — forme réfléchie après « sich freuen über ».', en: '„Ich habe mich über Ihre Anzeige gefreut“ — reflexive form after „sich freuen über“.', ar: '«freuen» يأخذ ضميراً انعكاسياً: mich.' } },
+        { id: 's2-2', n: 2, key: 1, why: { de: '„… und möchte gern um die Stelle … bewerben.“ — Höflichkeitsform von „wollen“.', fr: '« … und möchte gern um die Stelle … bewerben. » — forme de politesse de « wollen ».', en: '„… und möchte gern um die Stelle … bewerben.“ — polite form of „wollen“.', ar: '«möchte» صيغة مهذبة لـ«wollen».' } },
+        { id: 's2-3', n: 3, key: 2, why: { de: '„Ich arbeite seit fünf Jahren …“ — Zeitangabe, die bis heute dauert.', fr: '« Ich arbeite seit fünf Jahren … » — durée qui continue jusqu’à aujourd’hui.', en: '„Ich arbeite seit fünf Jahren …“ — a period lasting until today.', ar: '«seit» مع مدة تمتد إلى الحاضر.' } },
+        { id: 's2-4', n: 4, key: 3, why: { de: '„Obwohl ich … unterrichte, könnte ich ab September anfangen.“ — Gegensatz im Nebensatz.', fr: '« Obwohl ich … unterrichte, könnte ich ab September anfangen. » — opposition dans la subordonnée.', en: '„Obwohl ich … unterrichte, könnte ich ab September anfangen.“ — contrast in the subordinate clause.', ar: '«Obwohl» تُقدّم جملة تناقض مع الجملة الرئيسة.' } },
+        { id: 's2-5', n: 5, key: 4, why: { de: '„Deshalb habe ich an den Abenden Zeit …“ — Folge aus dem vorigen Satz.', fr: '« Deshalb habe ich an den Abenden Zeit … » — conséquence de la phrase précédente.', en: '„Deshalb habe ich an den Abenden Zeit …“ — consequence of the previous sentence.', ar: '«Deshalb» نتيجة لما قبلها.' } },
+        { id: 's2-6', n: 6, key: 5, why: { de: '„Ich würde mich freuen …“ — Höflichkeitsform im Hauptsatz.', fr: '« Ich würde mich freuen … » — forme de politesse dans la principale.', en: '„Ich würde mich freuen …“ — polite form in the main clause.', ar: '«würde» صيغة مهذبة.' } },
+        { id: 's2-7', n: 7, key: 6, why: { de: '„… wenn Sie mir einen Termin nennen könnten.“ — Konjunktiv II in der Höflichkeitsbitte.', fr: '« … wenn Sie mir einen Termin nennen könnten. » — conditionnel de politesse.', en: '„… wenn Sie mir einen Termin nennen könnten.“ — polite subjunctive II.', ar: '«könnten» صيغة الشرط المهذبة.' } },
+        { id: 's2-8', n: 8, key: 7, why: { de: '„Bitte geben Sie mir bis Ende Mai Bescheid.“ — höfliche Aufforderung am Satzanfang.', fr: '« Bitte geben Sie mir bis Ende Mai Bescheid. » — demande polie en début de phrase.', en: '„Bitte geben Sie mir bis Ende Mai Bescheid.“ — polite request at the start of the sentence.', ar: '«Bitte» في بداية الطلب المهذب.' } },
+        { id: 's2-9', n: 9, key: 8, why: { de: '„Falls Sie noch Fragen haben, …“ — Bedingung.', fr: '« Falls Sie noch Fragen haben, … » — condition.', en: '„Falls Sie noch Fragen haben, …“ — condition.', ar: '«Falls» شرط بمعنى «إذا».' } },
+        { id: 's2-10', n: 10, key: 9, why: { de: '„Mit freundlichen Grüßen“ — feste Grußformel am Briefende.', fr: '« Mit freundlichen Grüßen » — formule de salutation finale.', en: '„Mit freundlichen Grüßen“ — the fixed closing formula.', ar: '«Mit freundlichen Grüßen» صيغة ختام ثابتة.' } }
+      ],
+      altBank: ['habe', 'in', 'von', 'an', 'Da', 'ob', 'würde', 'Falls', 'Mit', 'mich', 'Könnten', 'obwohl', 'trotzdem', 'damit', 'bewerben'],
+      alt: [
+        { id: 's2b-1', n: 1, key: 9, why: { de: '„… und mich sehr über die Wohnung gefreut“ — reflexiv.', ar: '«mich» ضمير انعكاسي مع sich freuen.', fr: '„… und mich sehr über die Wohnung gefreut“ — réfléchi.', en: '„… und mich sehr über die Wohnung gefreut“ — reflexive.' } },
+        { id: 's2b-2', n: 2, key: 1, why: { de: '„in dem Viertel, in dem ich arbeite“ — Ortsangabe mit in + Dativ.', ar: '«in» مع المكان والمجرور.', fr: '„in dem Viertel, in dem ich arbeite“ — lieu, datif.', en: '„in dem Viertel, in dem ich arbeite“ — place, dative.' } },
+        { id: 's2b-3', n: 3, key: 2, why: { de: '„Ich bin von Beruf Lehrerin“ — feste Wendung.', ar: '«von Beruf» تعبير ثابت.', fr: '„Ich bin von Beruf Lehrerin“ — expression figée.', en: '„Ich bin von Beruf Lehrerin“ — fixed phrase.' } },
+        { id: 's2b-4', n: 4, key: 3, why: { de: '„… arbeite an einer Schule“ — an + Dativ bei Einrichtungen.', ar: '«an» مع المؤسسات.', fr: '„… arbeite an einer Schule“ — an + datif.', en: '„… arbeite an einer Schule“ — an + dative.' } },
+        { id: 's2b-5', n: 5, key: 4, why: { de: '„Da ich allein wohne, brauche ich nur zwei Zimmer“ — Grund im Nebensatz.', ar: '«Da» تفتتح جملة السبب.', fr: '„Da ich allein wohne, …“ — cause.', en: '„Da ich allein wohne, …“ — cause.' } },
+        { id: 's2b-6', n: 6, key: 10, why: { de: '„Könnten Sie mir bitte mitteilen, …“ — höfliche Frage.', ar: '«Könnten» سؤال مهذب.', fr: '„Könnten Sie mir bitte mitteilen, …“ — question polie.', en: '„Könnten Sie mir bitte mitteilen, …“ — polite question.' } },
+        { id: 's2b-7', n: 7, key: 5, why: { de: '„… ob die Wohnung noch frei ist“ — indirekte Frage mit ob.', ar: '«ob» في السؤال غير المباشر.', fr: '„… ob die Wohnung noch frei ist“ — question indirecte.', en: '„… ob die Wohnung noch frei ist“ — indirect question.' } },
+        { id: 's2b-8', n: 8, key: 6, why: { de: '„Ich würde sie gern besichtigen“ — Höflichkeitsform.', ar: '«würde» صيغة مهذبة.', fr: '„Ich würde sie gern besichtigen“ — conditionnel de politesse.', en: '„Ich würde sie gern besichtigen“ — polite conditional.' } },
+        { id: 's2b-9', n: 9, key: 7, why: { de: '„Falls Sie mir einen Termin nennen könnten, …“ — Bedingung.', ar: '«Falls» شرط.', fr: '„Falls Sie mir einen Termin nennen könnten, …“ — condition.', en: '„Falls Sie mir einen Termin nennen könnten, …“ — condition.' } },
+        { id: 's2b-10', n: 10, key: 8, why: { de: '„Mit freundlichen Grüßen“ — Schlussformel.', ar: '«Mit freundlichen Grüßen» خاتمة.', fr: '„Mit freundlichen Grüßen“ — formule finale.', en: '„Mit freundlichen Grüßen“ — closing formula.' } }
+      ],
+
+    }
+  ]
+};
+
+</script>
+<script>
+window.TELC = window.TELC || {};
+window.TELC.b2 = { level: 'B2', parts: [] };
+
+</script>
+<script>TelcApp.start();</script>
+</body>
+</html>
