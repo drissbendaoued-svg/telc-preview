@@ -1,0 +1,31 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prüfungsvorbereitung</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic",sans-serif;background:#f3f8f6;color:#173a33}#app{max-width:520px;margin:0 auto;padding:12px}
+.pill{background:#fff;border-radius:20px;padding:7px 12px;font-weight:700;font-size:15px;box-shadow:0 1px 3px #0002;border:0;color:#0b7a68;font-family:inherit}
+h1{font-size:24px;margin:10px 0 2px;color:#0b7a68}.sub{color:#5a7d74;margin:0 0 12px;font-size:15px}
+a.ch,div.ch,button.ch{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;margin:8px 0;box-shadow:0 2px 5px #0002;text-decoration:none;color:#173a33;border:0;width:100%;font-family:inherit;text-align:start;font-size:inherit;cursor:pointer}
+.n{background:#0b7a68;color:#fff;border-radius:12px;min-width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.t{font-weight:700;font-size:17px}.t small{display:block;font-weight:500;color:#5a7d74;font-size:13px}
+.lock{opacity:.5}.lock .n{background:#9bb8b0}.bd{margin-inline-start:auto;font-size:13px;color:#0b7a68;font-weight:700;text-align:end}
+.pr{background:#dcebe6;border-radius:10px;height:14px;overflow:hidden;margin:6px 0}.pr i{display:block;height:100%;background:#0b7a68}
+.ok{background:#d9f5e5;border-radius:14px;padding:10px 12px;font-weight:700;margin:8px 0}.info{background:#fff8e1;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:15px}</style></head><body><div id="app"></div><script>
+const UI=new URLSearchParams(location.search).get('ui')||'de';
+const E=(window.parent&&window.parent!==window)?window.parent.EDU:null;
+const INST=[{id:'goethe',n:'Goethe-Institut',s:'Goethe-Zertifikat B1',avail:[1,2,3]},{id:'telc',n:'telc',s:'telc Deutsch B1 · Prüfungstraining',avail:[]},{id:'osd',n:'ÖSD',s:'ÖSD Zertifikat B1',avail:[1,2,3]}];
+const NEED=3;let rows=[];
+const f1=v=>String(Math.round(v*10)/10).replace('.',',');
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function load(){rows=[];if(E&&E.session){try{const r=await E.sb.from('mock_results').select('institute,mock_no,auto_total,total,passed,status,created_at,hoeren,lesen,schreiben2,sprechen').eq('level','b1').order('created_at',{ascending:false});rows=r.data||[]}catch(e){}}}
+const best=(inst,no)=>{const l=rows.filter(x=>x.institute===inst&&x.mock_no===no);if(!l.length)return null;const p=l.find(x=>x.passed);if(p)return p;const m=l.filter(x=>x.status==='marked').sort((a,b)=>b.total-a.total)[0];return m||l[0]};
+const lowMods=b=>{const l=[];if(b.hoeren<15)l.push('Hören');if(b.lesen<15)l.push('Lesen');if(b.schreiben2*2.5<15)l.push('Schreiben');if(b.sprechen*25/15<15)l.push('Sprechen');return l};
+const passedN=inst=>{const s=new Set(rows.filter(x=>x.institute===inst&&x.passed).map(x=>x.mock_no));return s.size};
+function view(){const h=location.hash.replace('#','');const I=INST.find(x=>x.id===h);
+ if(!I){document.getElementById('app').innerHTML=`<button class="pill" onclick="location.href='/de/b1/index.html?ui='+UI">← Niveau B1</button><h1>Prüfungsvorbereitung B1</h1><p class="sub">Wähle dein Institut. Du übst mit Modelltests im Format der echten Prüfung und siehst sofort dein Ergebnis. Du bestehst einen Modelltest nur, wenn alle vier Module mindestens 60 Prozent haben. Drei bestandene Modelltests: dann bist du bereit.</p>`+
+  INST.map(x=>{const n=passedN(x.id),have=x.avail.length>0||x.id==='telc';return have?`<button class="ch" onclick="location.hash='${x.id}'"><span class="n">🎓</span><span class="t">${x.n}<small>${x.s}</small></span><span class="bd">${x.id==='telc'?'Prüfungstraining · Start':n+'/'+NEED+' bestanden (alle Module)'}</span></button>`:`<div class="ch lock"><span class="n">🎓</span><span class="t">${x.n}<small>${x.s}</small></span><span class="bd">Bald</span></div>`}).join('');return}
+ const n=passedN(I.id);
+ if(I.id==='telc'){document.getElementById('app').innerHTML=`<button class="pill" onclick="location.hash=''">← Institute</button><h1>${I.n}</h1><p class="sub">Im Aufbau des echten Papiers, mit sofortiger Korrektur und zwei Übungssätzen je Teil</p><div><button class="ch" onclick="location.href='v27.html'"><span class="n">🎓</span><span class="t">Prüfungstraining B1<small>Lesen · Sprachbausteine · Hören · zwei Übungssätze</small></span><span class="bd">Start</span></button></div>`;return}
+ let list='';for(let k=1;k<=NEED;k++){const b=best(I.id,k);const av=I.avail.includes(k);
+  const st=!b?'':b.passed?`✅ alle Module bestanden`:b.status==='marked'?`❌ unter 60 %: ${lowMods(b).join(', ')||'Modul'}`:`⏳ Hören/Lesen ${f1(b.auto_total)}/50 · Schreiben, Sprechen: wartet auf Lehrkraft`;
+  list+=av?`<a class="ch" href="/de/b1/mt-${I.id}${k}/index.html?ui=${UI}"><span class="n">${k}</span><span class="t">Modelltest ${k}<small>Hören · Lesen · Schreiben · Sprechen</small></span><span class="bd">${st||'Start'}</span></a>`:`<div class="ch lock"><span class="n">${k}</span><span class="t">Modelltest ${k}<small>Bald</small></span></div>`}
+ document.getElementById('app').innerHTML=`<button class="pill" onclick="location.hash=''">← Institute</button><h1>${I.n}</h1><p class="sub">${I.s} · Bestehen: mindestens 60 Prozent in jedem Modul (15 von 25 Punkten)</p><div class="pr"><i style="width:${Math.min(100,n/NEED*100)}%"></i></div><p class="sub"><b>${n} / ${NEED}</b> Modelltests bestanden</p>${n>=NEED?'<div class="ok">🎉 Du bist bereit für die Prüfung!</div>':`<div class="info">Noch ${NEED-n} bestandene Modelltests bis zur Prüfungsreife.</div>`}`+list}
+window.onhashchange=view;load().then(view);view();
+</script></body></html>
